@@ -177,76 +177,85 @@ export function AuthPage({
   ];
 
   return (
-    <div className="min-h-dvh bg-[#FAF7F2] text-[#16221B] lg:grid lg:grid-cols-12">
-      {/* Left Brand Panel */}
-      <aside className="bg-[#14452F] text-white px-5 py-6 sm:px-8 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:py-10">
+    <div className="min-h-dvh bg-[#F6EDE8] text-[#161110] lg:grid lg:grid-cols-12">
+      {/* Left Editorial Brand Panel */}
+      <aside className="bg-[#000000] text-[#F6EDE8] border-b border-[#3B1013] px-5 py-6 sm:px-8 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:border-b-0 lg:border-r lg:border-[#3B1013] lg:px-12 lg:py-12">
         <div>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-[#FAF7F2]">
-                <IndianRupee className="h-5 w-5" aria-hidden="true" />
+          <div className="flex items-center justify-between gap-3 border-b border-[#3B1013] pb-6">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-[#E5240A]/50 bg-[#3B1013] text-[#F6EDE8]">
+                <IndianRupee className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xl font-extrabold tracking-tight text-white">
+                <p className="font-sans text-lg font-bold uppercase tracking-[0.08em] text-[#F6EDE8]">
                   {t.app.name}
                 </p>
-                <p className="text-[11px] font-medium text-[#D6E8DD]">
+                <p className="font-sans text-[11px] font-medium tracking-[0.06em] text-[#EBD1BA]">
                   କାମହିସାବ · कामहिसाब
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 lg:mt-10">
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
+          <div className="mt-7 lg:mt-12">
+            <div className="mb-4 h-[2px] w-10 bg-[#E5240A]" aria-hidden="true" />
+            <h2 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold uppercase tracking-[0.04em] text-[#F6EDE8] leading-[1.2]">
               {t.landing.tagline}
             </h2>
-            <p className="mt-2 text-sm text-[#D6E8DD] leading-relaxed">
+            <p className="mt-3.5 font-serif text-sm sm:text-base text-[#EBD1BA] leading-relaxed">
               {t.landing.subtitle}
             </p>
           </div>
 
-          {/* Workforce Theme Visual */}
-          <div className="mt-6 hidden lg:block rounded-2xl border border-white/15 bg-[#0F3524] p-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#FCD34D]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          {/* Architectural Ledger Statement */}
+          <div className="mt-8 hidden lg:block rounded-none border border-[#3B1013] border-l-2 border-l-[#E5240A] bg-[#3B1013]/55 p-6">
+            <div className="flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+              <ShieldCheck className="h-4 w-4 text-[#E5240A]" aria-hidden="true" />
               <span>Worker-Isolated Cloud Ledger</span>
             </div>
-            <p className="mt-2 text-sm text-[#D6E8DD] leading-relaxed">
+            <p className="mt-3 font-serif text-sm text-[#F6EDE8]/90 leading-relaxed">
               Every shift, overtime hour, payment, and cash advance stays private to your account with PostgreSQL Row-Level Security.
             </p>
-            <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-              <div className="rounded-xl bg-white/5 p-3">
-                <p className="text-[#B7D5C4]">Languages</p>
-                <p className="mt-1 font-bold text-white">English · ଓଡ଼ିଆ · हिन्दी</p>
+            <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#EBD1BA]/15 pt-4">
+              <div>
+                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#EBD1BA]/70">
+                  Languages
+                </p>
+                <p className="mt-1 font-serif text-sm font-semibold text-[#F6EDE8]">
+                  English · ଓଡ଼ିଆ · हिन्दी
+                </p>
               </div>
-              <div className="rounded-xl bg-white/5 p-3">
-                <p className="text-[#B7D5C4]">Zero-Setup Option</p>
-                <p className="mt-1 font-bold text-white">Guest &amp; Demo Ready</p>
+              <div>
+                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#EBD1BA]/70">
+                  Zero-Setup Option
+                </p>
+                <p className="mt-1 font-serif text-sm font-semibold text-[#F6EDE8]">
+                  Guest &amp; Demo Ready
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-6 hidden lg:block border-t border-white/15 pt-5">
+        <div className="mt-8 hidden lg:flex items-center justify-between border-t border-[#3B1013] pt-6">
           <button
             type="button"
             onClick={() => onNavigate('demo')}
-            className="text-sm font-semibold text-[#FCD34D] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+            className="font-sans text-xs font-bold uppercase tracking-[0.08em] text-[#E5240A] hover:text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
           >
             {t.landing.exploreDemoCta} →
           </button>
         </div>
       </aside>
 
-      {/* Right Authentication Form Panel */}
-      <main className="flex flex-col justify-between px-4 py-6 sm:px-8 lg:col-span-7 lg:px-12 lg:py-10">
-        {/* Top bar: Back & Language Switcher */}
+      {/* Right Warm Ivory Authentication Panel */}
+      <main className="flex flex-col justify-between bg-[#F6EDE8] px-4 py-6 sm:px-8 lg:col-span-7 lg:px-14 lg:py-10">
+        {/* Top Bar: Back & Language Switcher */}
         <div className="mx-auto flex w-full max-w-md flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onNavigate('landing')}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#5B6B61] hover:text-[#14452F] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-none px-2 font-sans text-xs font-bold uppercase tracking-[0.08em] text-[#3B1013] hover:text-[#E5240A] cursor-pointer transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{t.auth.backToLanding}</span>
@@ -260,36 +269,40 @@ export function AuthPage({
           />
         </div>
 
-        <div className="mx-auto my-6 w-full max-w-md">
+        <div className="mx-auto my-8 w-full max-w-md">
           {!supabaseConfigured ? (
-            <div className="rounded-2xl border border-[#E6DDD0] bg-white p-6 sm:p-8 text-center shadow-xs">
-              <AlertCircle className="mx-auto h-10 w-10 text-[#C26D1F] mb-3" aria-hidden="true" />
-              <p className="text-sm font-semibold text-[#334239]">
+            <div className="rounded-none border border-[#3B1013]/20 border-t-2 border-t-[#E5240A] bg-[#FFFFFF] p-6 sm:p-8 text-center">
+              <AlertCircle className="mx-auto h-9 w-9 text-[#E5240A] mb-3" aria-hidden="true" />
+              <p className="font-serif text-sm font-semibold text-[#161110]">
                 {t.auth.supabaseNotConfigured}
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('demo')}
-                className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#C26D1F] px-5 py-3 text-sm font-bold text-white hover:bg-[#A65916] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C26D1F]"
+                className="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-none bg-[#E5240A] px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.08em] text-[#F6EDE8] hover:bg-[#C41D07] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
               >
                 {t.landing.exploreDemoCta}
               </button>
             </div>
           ) : (
-            <div className="rounded-2xl border border-[#E6DDD0] bg-white shadow-xs overflow-hidden">
+            <div className="rounded-none border border-[#3B1013]/20 bg-[#FFFFFF] overflow-hidden">
               {/* Form Header */}
-              <div className="border-b border-[#E6DDD0] bg-[#F3EDE2] px-6 py-5">
-                <h1 className="text-xl font-extrabold text-[#14452F]">
+              <div className="border-b border-[#3B1013]/16 bg-[#F2E5DE] px-6 py-6">
+                <h1 className="font-sans text-xl font-bold uppercase tracking-[0.05em] text-[#3B1013]">
                   {forgotMode ? t.auth.forgotPasswordTitle : t.auth.title}
                 </h1>
-                <p className="mt-1 text-sm text-[#5B6B61]">
+                <p className="mt-1.5 font-serif text-sm text-[#5C4A46]">
                   {forgotMode ? t.auth.forgotPasswordDesc : t.auth.subtitle}
                 </p>
               </div>
 
               {/* Mode Tabs */}
               {!forgotMode && (
-                <div role="tablist" aria-label={t.auth.title} className="flex border-b border-[#E6DDD0]">
+                <div
+                  role="tablist"
+                  aria-label={t.auth.title}
+                  className="grid grid-cols-3 border-b border-[#3B1013]/16"
+                >
                   {TABS.map((item) => {
                     const active = tab === item.id;
                     return (
@@ -299,10 +312,10 @@ export function AuthPage({
                         role="tab"
                         aria-selected={active}
                         onClick={() => switchTab(item.id)}
-                        className={`flex-1 min-h-[48px] px-2 py-3 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#14452F] ${
+                        className={`min-h-[48px] px-2 py-3 font-sans text-xs font-bold uppercase tracking-[0.06em] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E5240A] ${
                           active
-                            ? 'border-b-2 border-[#14452F] text-[#14452F] bg-white'
-                            : 'text-[#5B6B61] hover:text-[#14452F] bg-[#FAF7F2]'
+                            ? 'border-b-2 border-[#E5240A] bg-[#FFFFFF] text-[#3B1013]'
+                            : 'bg-[#F6EDE8] text-[#5C4A46] hover:bg-[#F2E5DE] hover:text-[#3B1013]'
                         }`}
                       >
                         {item.label}
@@ -312,15 +325,15 @@ export function AuthPage({
                 </div>
               )}
 
-              <div className="p-6">
+              <div className="p-6 sm:p-7">
                 {/* Error Alert */}
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="mb-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5"
+                    className="mb-5 flex items-start gap-2.5 rounded-none border border-[#E5240A]/40 bg-[#FEF2F2] p-3.5"
                   >
-                    <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-sm font-medium text-red-800">{errorMsg}</p>
+                    <AlertCircle className="h-4 w-4 text-[#E5240A] shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="font-serif text-sm font-medium text-[#991B1B]">{errorMsg}</p>
                   </div>
                 )}
 
@@ -328,10 +341,10 @@ export function AuthPage({
                 {successMsg && (
                   <div
                     role="status"
-                    className="mb-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5"
+                    className="mb-5 flex items-start gap-2.5 rounded-none border border-[#14532D]/35 bg-[#ECFDF5] p-3.5"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
-                    <p className="text-sm font-medium text-emerald-900">{successMsg}</p>
+                    <CheckCircle2 className="h-4 w-4 text-[#14532D] shrink-0 mt-0.5" aria-hidden="true" />
+                    <p className="font-serif text-sm font-medium text-[#14532D]">{successMsg}</p>
                   </div>
                 )}
 
@@ -339,7 +352,10 @@ export function AuthPage({
                 {forgotMode ? (
                   <form onSubmit={handleForgotPassword} noValidate className="space-y-4">
                     <div>
-                      <label htmlFor="auth-reset-email" className="block text-sm font-semibold text-[#334239] mb-1.5">
+                      <label
+                        htmlFor="auth-reset-email"
+                        className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] mb-1.5"
+                      >
                         {t.auth.emailLabel}
                       </label>
                       <input
@@ -349,18 +365,18 @@ export function AuthPage({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.auth.emailPlaceholder}
-                        className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                        className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-4 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={isBusy}
-                      className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#14452F] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#1B5E3F] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] focus-visible:ring-offset-2"
+                      className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-none bg-[#3B1013] px-6 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#E5240A] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] focus-visible:ring-offset-2"
                     >
                       {pendingAction === 'reset' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                       <span>{pendingAction === 'reset' ? t.auth.sendingReset : t.auth.sendResetLink}</span>
                     </button>
-                    <div className="text-center">
+                    <div className="text-center pt-1">
                       <button
                         type="button"
                         onClick={() => {
@@ -368,7 +384,7 @@ export function AuthPage({
                           setErrorMsg(null);
                           setSuccessMsg(null);
                         }}
-                        className="text-sm font-semibold text-[#14452F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] rounded"
+                        className="font-sans text-xs font-bold uppercase tracking-[0.05em] text-[#3B1013] hover:text-[#E5240A] hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                       >
                         {t.auth.backToSignIn}
                       </button>
@@ -380,7 +396,10 @@ export function AuthPage({
                     {tab === 'signin' && (
                       <form onSubmit={handleSignIn} noValidate className="space-y-4">
                         <div>
-                          <label htmlFor="auth-signin-email" className="block text-sm font-semibold text-[#334239] mb-1.5">
+                          <label
+                            htmlFor="auth-signin-email"
+                            className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] mb-1.5"
+                          >
                             {t.auth.emailLabel}
                           </label>
                           <input
@@ -390,13 +409,16 @@ export function AuthPage({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder={t.auth.emailPlaceholder}
-                            className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                            className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-4 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                           />
                         </div>
 
                         <div>
                           <div className="flex items-center justify-between mb-1.5">
-                            <label htmlFor="auth-signin-password" className="block text-sm font-semibold text-[#334239]">
+                            <label
+                              htmlFor="auth-signin-password"
+                              className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013]"
+                            >
                               {t.auth.passwordLabel}
                             </label>
                             <button
@@ -406,7 +428,7 @@ export function AuthPage({
                                 setErrorMsg(null);
                                 setSuccessMsg(null);
                               }}
-                              className="text-xs font-semibold text-[#14452F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] rounded"
+                              className="font-sans text-[11px] font-bold uppercase tracking-[0.05em] text-[#3B1013] hover:text-[#E5240A] hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                             >
                               {t.auth.forgotPassword}
                             </button>
@@ -419,13 +441,13 @@ export function AuthPage({
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder={t.auth.passwordPlaceholder}
-                              className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] pl-4 pr-12 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                              className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] pl-4 pr-12 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => setShowPassword((prev) => !prev)}
                               aria-label={showPassword ? t.auth.hidePassword : t.auth.showPassword}
-                              className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#5B6B61] hover:bg-[#E6DDD0]/50 hover:text-[#14452F] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F]"
+                              className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-none text-[#5C4A46] hover:bg-[#EBD1BA]/60 hover:text-[#3B1013] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                             >
                               {showPassword ? (
                                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -439,17 +461,17 @@ export function AuthPage({
                         <button
                           type="submit"
                           disabled={isBusy}
-                          className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#14452F] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#1B5E3F] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] focus-visible:ring-offset-2"
+                          className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-none bg-[#3B1013] px-6 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#E5240A] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] focus-visible:ring-offset-2"
                         >
                           {pendingAction === 'signin' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                           <span>{pendingAction === 'signin' ? t.auth.signingIn : t.auth.signInBtn}</span>
                         </button>
 
-                        <p className="text-center text-sm text-[#5B6B61]">
+                        <p className="text-center pt-1">
                           <button
                             type="button"
                             onClick={() => switchTab('register')}
-                            className="font-semibold text-[#14452F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] rounded"
+                            className="font-sans text-xs font-bold uppercase tracking-[0.05em] text-[#3B1013] hover:text-[#E5240A] hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                           >
                             {t.auth.switchToRegister}
                           </button>
@@ -461,7 +483,10 @@ export function AuthPage({
                     {tab === 'register' && (
                       <form onSubmit={handleRegister} noValidate className="space-y-4">
                         <div>
-                          <label htmlFor="auth-register-name" className="block text-sm font-semibold text-[#334239] mb-1.5">
+                          <label
+                            htmlFor="auth-register-name"
+                            className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] mb-1.5"
+                          >
                             {t.auth.nameLabel}
                           </label>
                           <input
@@ -471,12 +496,15 @@ export function AuthPage({
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder={t.auth.namePlaceholder}
-                            className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                            className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-4 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                           />
                         </div>
 
                         <div>
-                          <label htmlFor="auth-register-email" className="block text-sm font-semibold text-[#334239] mb-1.5">
+                          <label
+                            htmlFor="auth-register-email"
+                            className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] mb-1.5"
+                          >
                             {t.auth.emailLabel}
                           </label>
                           <input
@@ -486,12 +514,15 @@ export function AuthPage({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder={t.auth.emailPlaceholder}
-                            className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] px-4 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                            className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-4 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                           />
                         </div>
 
                         <div>
-                          <label htmlFor="auth-register-password" className="block text-sm font-semibold text-[#334239] mb-1.5">
+                          <label
+                            htmlFor="auth-register-password"
+                            className="block font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] mb-1.5"
+                          >
                             {t.auth.passwordLabel}
                           </label>
                           <div className="relative">
@@ -502,13 +533,13 @@ export function AuthPage({
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               placeholder={t.auth.passwordPlaceholder}
-                              className="w-full min-h-[48px] rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] pl-4 pr-12 py-2.5 text-sm text-[#16221B] placeholder-[#8A9E94] focus:border-[#14452F] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]/20"
+                              className="w-full min-h-[48px] rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] pl-4 pr-12 py-2.5 font-serif text-sm text-[#161110] placeholder-[#7D6863] transition-colors focus:border-[#E5240A] focus:bg-[#FFFFFF] focus:outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => setShowPassword((prev) => !prev)}
                               aria-label={showPassword ? t.auth.hidePassword : t.auth.showPassword}
-                              className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#5B6B61] hover:bg-[#E6DDD0]/50 hover:text-[#14452F] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F]"
+                              className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-none text-[#5C4A46] hover:bg-[#EBD1BA]/60 hover:text-[#3B1013] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                             >
                               {showPassword ? (
                                 <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -522,17 +553,17 @@ export function AuthPage({
                         <button
                           type="submit"
                           disabled={isBusy}
-                          className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#14452F] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#1B5E3F] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] focus-visible:ring-offset-2"
+                          className="inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-none bg-[#3B1013] px-6 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#E5240A] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] focus-visible:ring-offset-2"
                         >
                           {pendingAction === 'register' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                           <span>{pendingAction === 'register' ? t.auth.creatingAccount : t.auth.registerBtn}</span>
                         </button>
 
-                        <p className="text-center text-sm text-[#5B6B61]">
+                        <p className="text-center pt-1">
                           <button
                             type="button"
                             onClick={() => switchTab('signin')}
-                            className="font-semibold text-[#14452F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] rounded"
+                            className="font-sans text-xs font-bold uppercase tracking-[0.05em] text-[#3B1013] hover:text-[#E5240A] hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                           >
                             {t.auth.switchToLogin}
                           </button>
@@ -543,24 +574,24 @@ export function AuthPage({
                     {/* Phone OTP (Coming Soon) */}
                     {tab === 'phone' && (
                       <div className="py-2 text-center">
-                        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E6F2EC]">
-                          <Smartphone className="h-6 w-6 text-[#14452F]" aria-hidden="true" />
+                        <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-none border border-[#3B1013]/20 bg-[#F2E5DE]">
+                          <Smartphone className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
                         </div>
                         <div>
-                          <span className="inline-flex items-center rounded-full bg-[#C26D1F] px-3 py-0.5 text-xs font-bold text-white">
+                          <span className="inline-flex items-center rounded-none bg-[#E5240A] px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#F6EDE8]">
                             {t.auth.phonePlannedBadge}
                           </span>
                         </div>
-                        <h2 className="mt-2.5 text-base font-bold text-[#14452F]">
+                        <h2 className="mt-3 font-sans text-base font-bold uppercase tracking-[0.05em] text-[#3B1013]">
                           {t.auth.phonePlannedTitle}
                         </h2>
-                        <p className="mt-1.5 text-sm text-[#5B6B61]">
+                        <p className="mt-1.5 font-serif text-sm text-[#5C4A46]">
                           {t.auth.phonePlannedDesc}
                         </p>
-                        <ul className="mt-4 space-y-2 rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-3.5 text-left text-xs text-[#334239]">
+                        <ul className="mt-4 space-y-2 rounded-none border border-[#3B1013]/16 bg-[#F6EDE8] p-4 text-left font-serif text-xs text-[#161110]">
                           {t.auth.phonePlannedSteps.map((step) => (
-                            <li key={step} className="flex items-start gap-2">
-                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#14452F]" />
+                            <li key={step} className="flex items-start gap-2.5">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-none bg-[#E5240A]" />
                               <span>{step}</span>
                             </li>
                           ))}
@@ -569,28 +600,28 @@ export function AuthPage({
                     )}
 
                     {/* Guest & Demo Quick Access */}
-                    <div className="relative my-5">
+                    <div className="relative my-6">
                       <div className="absolute inset-0 flex items-center">
-                        <div className="w-full border-t border-[#E6DDD0]" />
+                        <div className="w-full border-t border-[#3B1013]/16" />
                       </div>
-                      <div className="relative flex justify-center text-xs">
-                        <span className="bg-white px-3 font-medium text-[#5B6B61]">
+                      <div className="relative flex justify-center">
+                        <span className="bg-[#FFFFFF] px-3 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#5C4A46]">
                           {t.auth.orDivider}
                         </span>
                       </div>
                     </div>
 
-                    <div className="space-y-2.5">
+                    <div className="space-y-3">
                       <button
                         type="button"
                         disabled={isBusy}
                         onClick={handleGuestTrial}
-                        className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] px-5 py-2.5 text-sm font-semibold text-[#16221B] transition-colors hover:border-[#14452F]/40 hover:bg-[#E6F2EC] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F]"
+                        className="inline-flex w-full min-h-[48px] items-center justify-center gap-2 rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:border-[#3B1013] hover:bg-[#F2E5DE] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                       >
                         {pendingAction === 'guest' ? (
                           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                         ) : (
-                          <User className="h-4 w-4 text-[#14452F]" aria-hidden="true" />
+                          <User className="h-4 w-4 text-[#E5240A]" aria-hidden="true" />
                         )}
                         <span>{pendingAction === 'guest' ? t.auth.startingGuest : t.auth.guestTrialBtn}</span>
                       </button>
@@ -599,12 +630,12 @@ export function AuthPage({
                         type="button"
                         disabled={isBusy}
                         onClick={() => onNavigate('demo')}
-                        className="inline-flex w-full min-h-[44px] items-center justify-center rounded-xl px-4 py-2 text-xs font-bold text-[#C26D1F] hover:bg-[#FEF3C7]/60 disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C26D1F]"
+                        className="inline-flex w-full min-h-[48px] items-center justify-center rounded-none border border-[#E5240A]/35 bg-[#FFFFFF] px-4 py-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#E5240A] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#E5240A] hover:text-[#F6EDE8] disabled:opacity-60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
                       >
                         {t.landing.exploreDemoCta} ({t.app.demoBadge})
                       </button>
 
-                      <p className="text-center text-xs text-[#5B6B61]">
+                      <p className="text-center font-serif text-xs text-[#5C4A46]">
                         {t.auth.guestTrialHint}
                       </p>
                     </div>
@@ -615,7 +646,7 @@ export function AuthPage({
           )}
         </div>
 
-        <footer className="mx-auto w-full max-w-md border-t border-[#E6DDD0] pt-4 text-xs text-[#5B6B61] flex flex-wrap items-center justify-between gap-2">
+        <footer className="mx-auto w-full max-w-md border-t border-[#3B1013]/16 pt-4 font-sans text-[11px] font-bold uppercase tracking-[0.06em] text-[#5C4A46] flex flex-wrap items-center justify-between gap-2">
           <span>{t.app.name}</span>
           <span>{t.app.tagline}</span>
         </footer>

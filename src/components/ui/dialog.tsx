@@ -106,7 +106,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
         role="presentation"
       >
         <div
-          className="fixed inset-0 bg-[#0D2E1F]/55"
+          className="fixed inset-0 bg-[#000000]/70"
           aria-hidden="true"
           onClick={() => onOpenChange(false)}
         />
@@ -119,7 +119,7 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
           tabIndex={-1}
           className={cn(
             "relative z-10 w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto",
-            "rounded-t-2xl sm:rounded-2xl border border-[#E6DDD0] bg-white p-5 sm:p-6 text-[#16221B] shadow-xl",
+            "rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] p-5 sm:p-7 text-[#161110] shadow-none",
             "animate-dialog-in focus:outline-none",
             className,
           )}
@@ -132,9 +132,9 @@ export const DialogContent = React.forwardRef<HTMLDivElement, DialogContentProps
               onClick={() => onOpenChange(false)}
               aria-label={closeLabel}
               className={cn(
-                "absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-xl",
-                "text-[#5B6B61] hover:bg-[#F3EDE2] hover:text-[#16221B] transition-colors cursor-pointer",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3F]",
+                "absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-none",
+                "text-[#3B1013] hover:bg-[#3B1013] hover:text-[#F6EDE8] transition-colors duration-200 cursor-pointer",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]",
               )}
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -154,7 +154,7 @@ export function DialogHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-col gap-1.5 pr-10 mb-4", className)}
+      className={cn("flex flex-col gap-1.5 pr-10 mb-4 border-b border-[#3B1013]/15 pb-3", className)}
       {...props}
     />
   );
@@ -169,7 +169,7 @@ export function DialogTitle({
     <h2
       id={titleId}
       className={cn(
-        "text-lg sm:text-xl font-bold tracking-tight text-[#16221B]",
+        "font-sans text-lg sm:text-xl font-bold uppercase tracking-[0.05em] text-[#3B1013]",
         className,
       )}
       {...props}
@@ -185,7 +185,7 @@ export function DialogDescription({
   return (
     <p
       id={descriptionId}
-      className={cn("text-sm text-[#5B6B61] leading-relaxed", className)}
+      className={cn("font-serif text-sm text-[#5C4A46] leading-relaxed", className)}
       {...props}
     />
   );
@@ -198,7 +198,7 @@ export function DialogFooter({
   return (
     <div
       className={cn(
-        "mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5",
+        "mt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-4 border-t border-[#3B1013]/15",
         className,
       )}
       {...props}

@@ -40,8 +40,8 @@ export function DemoBadge({
     <Badge
       variant={variant}
       className={cn(
-        "px-3 py-1 text-xs font-semibold gap-1.5",
-        onClick && "cursor-pointer hover:opacity-90 transition-opacity",
+        "px-3 py-1 text-[11px] font-bold gap-1.5",
+        onClick && "cursor-pointer hover:opacity-90 transition-opacity duration-200",
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function DemoBadge({
       <button
         type="button"
         onClick={onClick}
-        className="inline-flex min-h-[48px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3F]"
+        className="inline-flex min-h-[48px] items-center rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]"
       >
         {badge}
       </button>

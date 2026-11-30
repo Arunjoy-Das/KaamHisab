@@ -182,11 +182,16 @@ export function PaymentLedgerPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+      <div className="border-b border-[#3B1013]/16 pb-4">
+        <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+          {t.nav.ledger}
+        </p>
+        <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
           {t.ledger.title}
         </h1>
-        <p className="text-sm text-[#5B6B61] mt-1">{t.ledger.subtitle}</p>
+        <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
+          {t.ledger.subtitle}
+        </p>
       </div>
 
       {/* Ledger Summary Strip */}
@@ -211,7 +216,7 @@ export function PaymentLedgerPage() {
 
       {/* Double Deduction Prevention Notice */}
       <Alert variant="warning">
-        <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+        <AlertTriangle className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
         <AlertTitle>{t.ledger.auditExplanationTitle}</AlertTitle>
         <AlertDescription>{t.ledger.doubleDeductionWarning}</AlertDescription>
       </Alert>
@@ -221,7 +226,7 @@ export function PaymentLedgerPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <IndianRupee
-              className="h-5 w-5 text-[#14452F]"
+              className="h-5 w-5 text-[#E5240A]"
               aria-hidden="true"
             />
             <span>{t.ledger.addTransactionTitle}</span>
@@ -344,12 +349,12 @@ export function PaymentLedgerPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-              <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#16221B] cursor-pointer min-h-[44px]">
+              <label className="inline-flex items-center gap-2.5 font-editorial-body text-sm font-medium text-[#161110] cursor-pointer min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={confirmed}
                   onChange={(e) => setConfirmed(e.target.checked)}
-                  className="h-5 w-5 rounded border-[#D5C8B6] accent-[#14452F] cursor-pointer"
+                  className="h-5 w-5 rounded-none border-[#3B1013]/30 accent-[#3B1013] cursor-pointer"
                 />
                 <span>{t.financial.confirmed}</span>
               </label>
@@ -385,11 +390,11 @@ export function PaymentLedgerPage() {
                 title={t.common.noData}
               />
             ) : (
-              <div className="divide-y divide-[#E6DDD0]">
+              <div className="divide-y divide-[#3B1013]/14">
                 {filteredTransactions.map((tx) => (
                   <div
                     key={tx.id}
-                    className="py-4 first:pt-0 last:pb-0 space-y-2"
+                    className="py-4 first:pt-0 last:pb-0 space-y-2.5"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="min-w-0 space-y-1">
@@ -413,15 +418,15 @@ export function PaymentLedgerPage() {
                               : t.financial.unconfirmed}
                           </Badge>
                           {tx.employerName && (
-                            <span className="text-sm font-semibold text-[#16221B]">
+                            <span className="font-sans text-xs font-bold uppercase tracking-[0.04em] text-[#3B1013]">
                               {tx.employerName}
                             </span>
                           )}
                         </div>
-                        <p className="text-sm text-[#16221B] font-medium">
+                        <p className="font-editorial-body text-sm text-[#161110] font-medium">
                           {tx.description}
                         </p>
-                        <p className="text-xs text-[#5B6B61]">
+                        <p className="font-editorial-body text-xs text-[#5C4A46]">
                           {formatDisplayDate(tx.date, language)}
                         </p>
                       </div>
@@ -431,10 +436,10 @@ export function PaymentLedgerPage() {
                           className={cn(
                             'font-money text-base sm:text-lg font-bold',
                             tx.type === 'wage_payment'
-                              ? 'text-[#065F46]'
+                              ? 'text-[#14532D]'
                               : tx.type === 'advance'
-                                ? 'text-[#9A5416]'
-                                : 'text-[#14452F]',
+                                ? 'text-[#A31705]'
+                                : 'text-[#3B1013]',
                           )}
                         >
                           {formatINR(tx.amount)}
@@ -464,9 +469,9 @@ export function PaymentLedgerPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-2 rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] px-3 py-2 text-xs text-[#334239]">
+                    <div className="flex items-start gap-2 rounded-none bg-[#F6EDE8] border border-[#3B1013]/14 px-3.5 py-2.5 font-editorial-body text-xs text-[#3B1013]">
                       <Info
-                        className="h-4 w-4 shrink-0 text-[#14452F] mt-0.5"
+                        className="h-4 w-4 shrink-0 text-[#E5240A] mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{getAuditExplanation(tx)}</span>

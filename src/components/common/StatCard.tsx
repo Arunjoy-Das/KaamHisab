@@ -19,18 +19,18 @@ export interface StatCardProps {
 }
 
 const TONE_ICON_STYLES: Record<StatCardTone, string> = {
-  default: "bg-[#F3EDE2] text-[#14452F] border-[#E6DDD0]",
-  forest: "bg-[#E6F2EC] text-[#14452F] border-[#1B5E3F]/20",
-  emerald: "bg-[#ECFDF5] text-[#065F46] border-[#10B981]/25",
-  amber: "bg-[#FEF3C7] text-[#C26D1F] border-[#C26D1F]/25",
-  danger: "bg-[#FEE2E2] text-[#B91C1C] border-[#B91C1C]/20",
+  default: "bg-[#F2E5DE] text-[#3B1013] border-[#3B1013]/20",
+  forest: "bg-[#3B1013] text-[#F6EDE8] border-[#3B1013]",
+  emerald: "bg-[#ECFDF5] text-[#14532D] border-[#166534]/25",
+  amber: "bg-[#EBD1BA] text-[#3B1013] border-[#E5240A]/30",
+  danger: "bg-[#FEE2E2] text-[#991B1B] border-[#E5240A]/35",
 };
 
 const TONE_VALUE_STYLES: Record<StatCardTone, string> = {
-  default: "text-[#16221B]",
-  forest: "text-[#14452F]",
-  emerald: "text-[#065F46]",
-  amber: "text-[#9A5416]",
+  default: "text-[#161110]",
+  forest: "text-[#3B1013]",
+  emerald: "text-[#14532D]",
+  amber: "text-[#A31705]",
   danger: "text-[#B91C1C]",
 };
 
@@ -52,18 +52,18 @@ export function StatCard({
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-[#5B6B61]">
+          <p className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-[0.07em] text-[#5C4A46]">
             {label}
           </p>
           {badgeText && (
-            <Badge variant={badgeVariant} className="text-[11px]">
+            <Badge variant={badgeVariant} className="text-[10px]">
               {badgeText}
             </Badge>
           )}
         </div>
         <p
           className={cn(
-            "mt-2 text-2xl sm:text-[1.75rem] font-bold tracking-tight leading-none",
+            "mt-2.5 text-2xl sm:text-[1.75rem] font-bold tracking-tight leading-none",
             typeof value === "number" ? "font-money" : "font-sans",
             TONE_VALUE_STYLES[tone],
           )}
@@ -71,7 +71,7 @@ export function StatCard({
           {formattedValue}
         </p>
         {sublabel && (
-          <p className="mt-2 text-xs sm:text-sm text-[#5B6B61] leading-snug">
+          <p className="mt-2 font-serif text-xs sm:text-sm text-[#5C4A46] leading-snug">
             {sublabel}
           </p>
         )}
@@ -81,7 +81,7 @@ export function StatCard({
         <div
           aria-hidden="true"
           className={cn(
-            "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border",
+            "flex h-11 w-11 shrink-0 items-center justify-center rounded-none border",
             TONE_ICON_STYLES[tone],
           )}
         >
@@ -97,7 +97,7 @@ export function StatCard({
         <button
           type="button"
           onClick={onClick}
-          className="w-full p-5 text-left transition-colors hover:bg-[#FAF7F2]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1B5E3F] cursor-pointer"
+          className="w-full p-5 text-left transition-colors duration-200 hover:bg-[#F2E5DE]/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E5240A] cursor-pointer"
         >
           {content}
         </button>

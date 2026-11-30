@@ -62,7 +62,6 @@ export function WorkRecordsPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Quick add employer inline state
   const [showQuickEmployer, setShowQuickEmployer] = useState(false);
   const [newEmployerName, setNewEmployerName] = useState('');
   const [newEmployerLocation, setNewEmployerLocation] = useState('');
@@ -119,9 +118,6 @@ export function WorkRecordsPage() {
     setFormError(null);
 
     const selectedEmployer = employers.find((emp) => emp.id === employerId);
-    const resolvedEmployerId = selectedEmployer?.id ?? '';
-    const resolvedEmployerName =
-      selectedEmployer?.name ?? (employers.length === 0 ? 'General Site' : '');
     const parsedHours = hoursWorked === '' ? Number.NaN : Number(hoursWorked);
     const parsedWage = dailyWage === '' ? Number.NaN : Number(dailyWage);
     const parsedOtHours =
@@ -130,8 +126,8 @@ export function WorkRecordsPage() {
 
     const validation = validateWorkRecordInput({
       date,
-      employerId: resolvedEmployerId,
-      employerName: resolvedEmployerName,
+      employerId: selectedEmployer?.id ?? employerId,
+      employerName: selectedEmployer?.name ?? '',
       hoursWorked: parsedHours,
       dailyWage: parsedWage,
       overtimeHours: parsedOtHours,
@@ -147,8 +143,8 @@ export function WorkRecordsPage() {
     try {
       await addWorkRecord({
         date,
-        employerId: resolvedEmployerId,
-        employerName: resolvedEmployerName,
+        employerId: selectedEmployer?.id ?? employerId,
+        employerName: selectedEmployer?.name ?? employerId,
         hoursWorked: parsedHours,
         dailyWage: parsedWage,
         overtimeHours: parsedOtHours,
@@ -182,11 +178,16 @@ export function WorkRecordsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+      <div className="border-b border-[#3B1013]/16 pb-4">
+        <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+          {t.nav.work}
+        </p>
+        <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
           {t.work.title}
         </h1>
-        <p className="text-sm text-[#5B6B61] mt-1">{t.work.subtitle}</p>
+        <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
+          {t.work.subtitle}
+        </p>
       </div>
 
       {/* Add Work Shift Form */}
@@ -195,7 +196,7 @@ export function WorkRecordsPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Hammer className="h-5 w-5 text-[#14452F]" aria-hidden="true" />
+                <Hammer className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
                 <span>{t.work.addWorkTitle}</span>
               </CardTitle>
               <CardDescription>{t.work.subtitle}</CardDescription>
@@ -213,16 +214,15 @@ export function WorkRecordsPage() {
         </CardHeader>
 
         <CardContent className="space-y-4">
-          {/* Quick-Add Employer Inline Box */}
           {showQuickEmployer && (
             <form
               onSubmit={(e) => {
                 void handleQuickAddEmployer(e);
               }}
-              className="rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-4 space-y-3"
+              className="rounded-none border border-[#3B1013]/20 bg-[#F2E5DE] p-4 space-y-3"
             >
-              <p className="text-sm font-bold text-[#14452F] flex items-center gap-2">
-                <Building2 className="h-4 w-4" aria-hidden="true" />
+              <p className="font-editorial-label text-xs text-[#3B1013] flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-[#E5240A]" aria-hidden="true" />
                 <span>{t.work.quickAddEmployer}</span>
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -376,12 +376,12 @@ export function WorkRecordsPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-              <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#16221B] cursor-pointer min-h-[44px]">
+              <label className="inline-flex items-center gap-2.5 font-editorial-body text-sm font-medium text-[#161110] cursor-pointer min-h-[44px]">
                 <input
                   type="checkbox"
                   checked={confirmed}
                   onChange={(e) => setConfirmed(e.target.checked)}
-                  className="h-5 w-5 rounded border-[#D5C8B6] accent-[#14452F] cursor-pointer"
+                  className="h-5 w-5 rounded-none border-[#3B1013]/30 accent-[#3B1013] cursor-pointer"
                 />
                 <span>{t.work.confirmedToggleLabel}</span>
               </label>
@@ -397,7 +397,7 @@ export function WorkRecordsPage() {
 
       {/* Recent Work Records List */}
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#3B1013]/12 mb-4">
           <CardTitle>{t.work.recentRecords}</CardTitle>
         </CardHeader>
         <CardContent>
@@ -407,7 +407,7 @@ export function WorkRecordsPage() {
               title={t.common.noData}
             />
           ) : (
-            <div className="divide-y divide-[#E6DDD0]">
+            <div className="divide-y divide-[#3B1013]/14">
               {sortedRecords.map((rec) => (
                 <div
                   key={rec.id}
@@ -415,7 +415,7 @@ export function WorkRecordsPage() {
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-[#16221B]">
+                      <span className="font-sans font-bold text-sm text-[#161110]">
                         {rec.employerName}
                       </span>
                       <Badge variant={rec.confirmed ? 'success' : 'warning'}>
@@ -427,7 +427,7 @@ export function WorkRecordsPage() {
                         <Badge variant="outline">Voice</Badge>
                       )}
                     </div>
-                    <p className="text-xs sm:text-sm text-[#5B6B61]">
+                    <p className="font-editorial-body text-xs sm:text-sm text-[#5C4A46]">
                       {formatDisplayDate(rec.date, language)} ·{' '}
                       {rec.hoursWorked} {t.common.hoursShort}
                       {rec.overtimeHours > 0
@@ -438,7 +438,7 @@ export function WorkRecordsPage() {
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
-                    <span className="font-money text-base font-bold text-[#14452F]">
+                    <span className="font-money text-base font-bold text-[#3B1013]">
                       {formatINR(rec.dailyWage + rec.overtimePay)}
                     </span>
                     <Button

@@ -13,11 +13,11 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const ALERT_VARIANTS: Record<AlertVariant, string> = {
-  default: "bg-[#F3EDE2] border-[#E6DDD0] text-[#16221B]",
-  info: "bg-[#F2F8F5] border-[#1B5E3F]/25 text-[#14452F]",
-  success: "bg-[#ECFDF5] border-[#10B981]/30 text-[#065F46]",
-  warning: "bg-[#FEF3C7] border-[#C26D1F]/35 text-[#9A5416]",
-  destructive: "bg-[#FEF2F2] border-[#B91C1C]/30 text-[#991B1B]",
+  default: "bg-[#F2E5DE] border-[#3B1013]/20 text-[#161110]",
+  info: "bg-[#F6EDE8] border-[#3B1013]/25 text-[#3B1013]",
+  success: "bg-[#ECFDF5] border-[#166534]/30 text-[#14532D]",
+  warning: "bg-[#EBD1BA]/70 border-[#E5240A]/35 text-[#3B1013]",
+  destructive: "bg-[#FEF2F2] border-[#E5240A]/50 text-[#991B1B]",
 };
 
 export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
@@ -29,7 +29,7 @@ export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
         (variant === "destructive" || variant === "warning" ? "alert" : "status")
       }
       className={cn(
-        "relative w-full rounded-xl border p-4 text-sm leading-relaxed",
+        "relative w-full rounded-none border p-4 font-serif text-sm leading-relaxed",
         "[&>svg~*]:pl-7 [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:h-5 [&>svg]:w-5",
         ALERT_VARIANTS[variant],
         className,
@@ -46,7 +46,10 @@ export const AlertTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h4
     ref={ref}
-    className={cn("font-bold leading-snug tracking-tight mb-1", className)}
+    className={cn(
+      "font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.05em] leading-snug mb-1",
+      className,
+    )}
     {...props}
   />
 ));
@@ -58,7 +61,7 @@ export const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-sm opacity-95 leading-relaxed", className)}
+    className={cn("font-serif text-sm opacity-95 leading-relaxed", className)}
     {...props}
   />
 ));

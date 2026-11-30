@@ -61,12 +61,10 @@ export function WorkHistoryPage() {
   const [employerFilter, setEmployerFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
 
-  // Edit dialog state
   const [editingWork, setEditingWork] = useState<WorkRecord | null>(null);
   const [editingTx, setEditingTx] = useState<FinancialTransaction | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
 
-  // Delete confirmation dialog state
   const [deletingTarget, setDeletingTarget] = useState<HistoryEntry | null>(
     null,
   );
@@ -191,11 +189,16 @@ export function WorkHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+      <div className="border-b border-[#3B1013]/16 pb-4">
+        <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+          {t.nav.history}
+        </p>
+        <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
           {t.history.title}
         </h1>
-        <p className="text-sm text-[#5B6B61] mt-1">{t.history.subtitle}</p>
+        <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
+          {t.history.subtitle}
+        </p>
       </div>
 
       {/* Search & Filters */}
@@ -205,7 +208,7 @@ export function WorkHistoryPage() {
             <Label htmlFor="history-search">{t.common.search}</Label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6B61]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C4A46]"
                 aria-hidden="true"
               />
               <Input
@@ -269,7 +272,7 @@ export function WorkHistoryPage() {
 
       {/* Chronological Entries */}
       <Card>
-        <CardHeader className="pb-3">
+        <CardHeader className="pb-3 border-b border-[#3B1013]/12 mb-4">
           <CardTitle>
             {filteredEntries.length} {t.history.workEntries} &amp;{' '}
             {t.history.financialEntries}
@@ -282,7 +285,7 @@ export function WorkHistoryPage() {
               title={t.common.noData}
             />
           ) : (
-            <div className="divide-y divide-[#E6DDD0]">
+            <div className="divide-y divide-[#3B1013]/14">
               {filteredEntries.map((entry) => {
                 if (entry.kind === 'work') {
                   const r = entry.record;
@@ -301,11 +304,11 @@ export function WorkHistoryPage() {
                               ? t.financial.confirmed
                               : t.financial.unconfirmed}
                           </Badge>
-                          <span className="font-bold text-[#16221B]">
+                          <span className="font-sans text-sm font-bold text-[#161110]">
                             {r.employerName}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm text-[#5B6B61]">
+                        <p className="font-editorial-body text-xs sm:text-sm text-[#5C4A46]">
                           {formatDisplayDate(r.date, language)} ·{' '}
                           {r.hoursWorked} {t.common.hoursShort}
                           {r.overtimeHours > 0
@@ -316,7 +319,7 @@ export function WorkHistoryPage() {
                       </div>
 
                       <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
-                        <span className="font-money font-bold text-[#14452F] text-base">
+                        <span className="font-money font-bold text-[#3B1013] text-base">
                           +{formatINR(r.dailyWage + r.overtimePay)}
                         </span>
                         <Button
@@ -381,13 +384,15 @@ export function WorkHistoryPage() {
                             : t.financial.unconfirmed}
                         </Badge>
                         {tx.employerName && (
-                          <span className="font-semibold text-[#16221B]">
+                          <span className="font-sans text-xs font-bold uppercase tracking-[0.04em] text-[#3B1013]">
                             {tx.employerName}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-[#16221B]">{tx.description}</p>
-                      <p className="text-xs text-[#5B6B61]">
+                      <p className="font-editorial-body text-sm text-[#161110]">
+                        {tx.description}
+                      </p>
+                      <p className="font-editorial-body text-xs text-[#5C4A46]">
                         {formatDisplayDate(tx.date, language)}
                       </p>
                     </div>
@@ -397,10 +402,10 @@ export function WorkHistoryPage() {
                         className={cn(
                           'font-money font-bold text-base',
                           tx.type === 'wage_payment'
-                            ? 'text-[#065F46]'
+                            ? 'text-[#14532D]'
                             : tx.type === 'advance'
-                              ? 'text-[#9A5416]'
-                              : 'text-[#14452F]',
+                              ? 'text-[#A31705]'
+                              : 'text-[#3B1013]',
                         )}
                       >
                         {formatINR(tx.amount)}

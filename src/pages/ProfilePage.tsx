@@ -71,13 +71,11 @@ export function ProfilePage() {
   );
   const [profileError, setProfileError] = useState<string | null>(null);
 
-  // New employer form
   const [empName, setEmpName] = useState('');
   const [empLocation, setEmpLocation] = useState('');
   const [empPhone, setEmpPhone] = useState('');
   const [empWage, setEmpWage] = useState('');
 
-  // Reset confirmation dialog
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   useEffect(() => {
@@ -175,11 +173,16 @@ export function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+      <div className="border-b border-[#3B1013]/16 pb-4">
+        <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+          {t.nav.profile}
+        </p>
+        <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
           {t.profile.title}
         </h1>
-        <p className="text-sm text-[#5B6B61] mt-1">{t.profile.subtitle}</p>
+        <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
+          {t.profile.subtitle}
+        </p>
       </div>
 
       {/* Worker Profile Settings */}
@@ -187,7 +190,7 @@ export function ProfilePage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserCircle2
-              className="h-5 w-5 text-[#14452F]"
+              className="h-5 w-5 text-[#E5240A]"
               aria-hidden="true"
             />
             <span>{t.profile.title}</span>
@@ -308,7 +311,7 @@ export function ProfilePage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Building2
-              className="h-5 w-5 text-[#14452F]"
+              className="h-5 w-5 text-[#E5240A]"
               aria-hidden="true"
             />
             <span>{t.profile.employerDirectory}</span>
@@ -319,7 +322,7 @@ export function ProfilePage() {
             onSubmit={(e) => {
               void handleAddEmployer(e);
             }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 rounded-xl border border-[#E6DDD0] bg-[#FAF7F2] p-4 items-end"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 rounded-none border border-[#3B1013]/20 bg-[#F2E5DE] p-4 items-end"
           >
             <div className="lg:col-span-2">
               <Label htmlFor="emp-name" required>
@@ -373,15 +376,17 @@ export function ProfilePage() {
             </Button>
           </form>
 
-          <div className="divide-y divide-[#E6DDD0]">
+          <div className="divide-y divide-[#3B1013]/14">
             {employers.map((emp) => (
               <div
                 key={emp.id}
                 className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 first:pt-0 last:pb-0"
               >
                 <div>
-                  <p className="font-bold text-[#16221B]">{emp.name}</p>
-                  <p className="text-xs text-[#5B6B61]">
+                  <p className="font-sans text-sm font-bold text-[#161110]">
+                    {emp.name}
+                  </p>
+                  <p className="font-editorial-body text-xs text-[#5C4A46]">
                     {emp.siteLocation ?? '—'}
                     {emp.contactPhone ? ` · ${emp.contactPhone}` : ''}
                     {emp.defaultDailyWage
@@ -413,10 +418,10 @@ export function ProfilePage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               {storageMode === 'supabase' ? (
-                <Cloud className="h-5 w-5 text-[#14452F]" aria-hidden="true" />
+                <Cloud className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
               ) : (
                 <HardDrive
-                  className="h-5 w-5 text-[#14452F]"
+                  className="h-5 w-5 text-[#E5240A]"
                   aria-hidden="true"
                 />
               )}
@@ -477,9 +482,9 @@ export function ProfilePage() {
 
             {storageMode === 'supabase' &&
               (authState.status === 'expired' || authState.status === 'error') && (
-                <div className="space-y-2 rounded-xl border border-[#B91C1C]/25 bg-[#FEF2F2] p-3">
+                <div className="space-y-2 rounded-none border border-[#E5240A]/40 bg-[#FEF2F2] p-3">
                   {authState.errorMessage && (
-                    <p className="text-xs font-medium text-[#991B1B]">
+                    <p className="font-editorial-body text-xs font-medium text-[#991B1B]">
                       {authState.errorMessage}
                     </p>
                   )}
@@ -497,7 +502,7 @@ export function ProfilePage() {
                 </div>
               )}
 
-            <p className="text-xs text-[#5B6B61] leading-relaxed">
+            <p className="font-editorial-body text-xs text-[#5C4A46] leading-relaxed">
               {supabaseConfigured ? 'Configured: ' : 'Environment variables checked: '}
               <code>VITE_SUPABASE_URL</code> &amp;{' '}
               <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> (or{' '}

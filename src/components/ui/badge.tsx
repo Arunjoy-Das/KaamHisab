@@ -14,12 +14,12 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const BADGE_VARIANTS: Record<BadgeVariant, string> = {
-  default: "bg-[#E6F2EC] text-[#14452F] border-[#1B5E3F]/20",
-  secondary: "bg-[#F3EDE2] text-[#334239] border-[#E6DDD0]",
-  success: "bg-[#ECFDF5] text-[#065F46] border-[#10B981]/30",
-  warning: "bg-[#FEF3C7] text-[#9A5416] border-[#C26D1F]/30",
-  destructive: "bg-[#FEE2E2] text-[#B91C1C] border-[#B91C1C]/25",
-  outline: "bg-white text-[#334239] border-[#D5C8B6]",
+  default: "bg-[#3B1013] text-[#F6EDE8] border-[#3B1013]",
+  secondary: "bg-[#F2E5DE] text-[#3B1013] border-[#3B1013]/20",
+  success: "bg-[#ECFDF5] text-[#14532D] border-[#166534]/30",
+  warning: "bg-[#EBD1BA] text-[#3B1013] border-[#E5240A]/30",
+  destructive: "bg-[#FEE2E2] text-[#991B1B] border-[#E5240A]/40",
+  outline: "bg-transparent text-[#3B1013] border-[#3B1013]/30",
 };
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
@@ -27,7 +27,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     <span
       ref={ref}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5 whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 font-sans text-[11px] font-bold uppercase tracking-[0.06em] leading-5 whitespace-nowrap",
         BADGE_VARIANTS[variant],
         className,
       )}

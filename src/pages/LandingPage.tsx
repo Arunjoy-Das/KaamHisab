@@ -1,10 +1,16 @@
 import {
   ArrowRight,
+  BookOpen,
+  Calculator,
   CheckCircle2,
+  Clock,
+  Globe2,
   IndianRupee,
+  Lock,
   Mic,
   ShieldCheck,
-  Sparkles,
+  Smartphone,
+  Volume2,
   WifiOff,
 } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
@@ -18,6 +24,33 @@ export interface LandingPageProps {
   onLanguageChange: (lang: LanguageCode) => void;
 }
 
+const VOICE_SPECIMENS = [
+  {
+    langLabel: 'ଓଡ଼ିଆ · ODIA',
+    langCode: 'or',
+    spoken: '“ଆଜି ୮ ଘଣ୍ଟା କାମ, ଦୈନିକ ମଜୁରି ୬୦୦ ଟଙ୍କା”',
+    intent: 'WORK SHIFT',
+    amount: '₹600',
+    detail: '8 hrs · Confirmed before save',
+  },
+  {
+    langLabel: 'हिन्दी · HINDI',
+    langCode: 'hi',
+    spoken: '“आज ठेकेदार से ५०० रुपये नकद मिले”',
+    intent: 'WAGE PAYMENT',
+    amount: '₹500',
+    detail: 'Credited to employer ledger',
+  },
+  {
+    langLabel: 'ENGLISH · HINGLISH',
+    langCode: 'en',
+    spoken: '“2 hours overtime today, ₹150 extra”',
+    intent: 'OVERTIME',
+    amount: '+₹150',
+    detail: 'Added to daily earnings',
+  },
+] as const;
+
 export function LandingPage({
   onNavigate,
   language,
@@ -27,124 +60,24 @@ export function LandingPage({
   const supabaseConfigured = isSupabaseConfigured();
 
   return (
-    <div className="min-h-dvh bg-[#FAF7F2] text-[#16221B] lg:grid lg:grid-cols-12">
-      {/* Left Brand & Workforce Visual Panel */}
-      <aside className="bg-[#14452F] text-white px-5 py-7 sm:px-8 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:py-10">
-        <div>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-[#FAF7F2]">
-                <IndianRupee className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="text-xl font-extrabold tracking-tight text-white">
-                  {t.app.name}
-                </p>
-                <p className="text-[11px] font-medium text-[#D6E8DD]">
-                  କାମହିସାବ · कामहिसाब
-                </p>
-              </div>
+    <div className="min-h-dvh bg-[#F6EDE8] text-[#161110]">
+      {/* Editorial Header */}
+      <header className="border-b border-[#3B1013] bg-[#000000] text-[#F6EDE8]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-none border border-[#E5240A]/50 bg-[#3B1013] text-[#F6EDE8]">
+              <IndianRupee className="h-5 w-5" aria-hidden="true" />
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#C26D1F] px-3 py-1 text-[11px] font-bold text-white">
-              <Sparkles className="h-3 w-3" aria-hidden="true" />
-              {t.landing.badge}
-            </span>
-          </div>
-
-          <div className="mt-7 lg:mt-10">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug">
-              {t.landing.tagline}
-            </h1>
-            <p className="mt-2.5 text-sm sm:text-base text-[#D6E8DD] leading-relaxed">
-              {t.landing.subtitle}
-            </p>
-          </div>
-
-          {/* Workforce Ledger & Voice Preview Visual */}
-          <div className="mt-6 hidden sm:block rounded-2xl border border-white/15 bg-[#0F3524] p-4 shadow-sm">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C26D1F] text-white">
-                  <Mic className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-xs font-semibold text-[#D6E8DD]">
-                    Voice Entry · ଓଡ଼ିଆ / हिन्दी / EN
-                  </p>
-                  <p className="text-xs text-white font-medium">
-                    &ldquo;Today 8 hours work, ₹600 daily wage&rdquo;
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-[#1B5E3F] px-2.5 py-0.5 text-[11px] font-bold text-[#D1FADF]">
-                Confirmed
-              </span>
-            </div>
-
-            <div className="mt-3 grid grid-cols-3 gap-2 text-left">
-              <div className="rounded-xl bg-white/5 p-2.5">
-                <p className="text-[11px] text-[#B7D5C4]">Earned</p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-white">
-                  ₹8,300
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/5 p-2.5">
-                <p className="text-[11px] text-[#B7D5C4]">Paid</p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-white">
-                  ₹4,700
-                </p>
-              </div>
-              <div className="rounded-xl bg-[#C26D1F]/25 border border-[#C26D1F]/40 p-2.5">
-                <p className="text-[11px] text-[#FDE68A]">Balance Due</p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-white">
-                  ₹3,350
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Highlights */}
-        <div className="mt-6 hidden lg:grid gap-3 border-t border-white/15 pt-6">
-          <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FCD34D] mt-0.5" aria-hidden="true" />
             <div>
-              <p className="text-sm font-bold text-white">
-                {t.landing.highlights.voiceFirst.title}
+              <p className="font-sans text-base sm:text-lg font-bold uppercase tracking-[0.08em] text-[#F6EDE8]">
+                {t.app.name}
               </p>
-              <p className="text-xs text-[#D6E8DD]">
-                {t.landing.highlights.voiceFirst.desc}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FCD34D] mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-bold text-white">
-                {t.landing.highlights.transparentLedger.title}
-              </p>
-              <p className="text-xs text-[#D6E8DD]">
-                {t.landing.highlights.transparentLedger.desc}
+              <p className="font-sans text-[11px] font-bold tracking-[0.06em] text-[#EBD1BA]">
+                କାମହିସାବ · कामहिसाब
               </p>
             </div>
           </div>
-          <div className="flex items-start gap-2.5">
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FCD34D] mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="text-sm font-bold text-white">
-                {t.landing.highlights.offlineReady.title}
-              </p>
-              <p className="text-xs text-[#D6E8DD]">
-                {t.landing.highlights.offlineReady.desc}
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
 
-      {/* Right Entry Actions Panel */}
-      <main className="flex flex-col justify-between px-4 py-6 sm:px-8 lg:col-span-7 lg:px-12 lg:py-10">
-        <div className="mx-auto flex w-full max-w-xl items-center justify-end">
           <LanguageSwitcher
             value={language}
             onChange={onLanguageChange}
@@ -152,78 +85,504 @@ export function LandingPage({
             ariaLabel={t.app.languageLabel}
           />
         </div>
+      </header>
 
-        <div className="mx-auto my-6 w-full max-w-xl space-y-4">
-          <div className="mb-2">
-            <h2 className="text-2xl font-extrabold tracking-tight text-[#14452F]">
-              {t.landing.title}
-            </h2>
-            <p className="mt-1 text-sm text-[#5B6B61]">
-              {t.landing.subtitle}
-            </p>
-          </div>
+      <main>
+        {/* 1. HERO SECTION — Obsidian Dark + Deep Maroon Architectural Ledger */}
+        <section className="bg-[#000000] text-[#F6EDE8] border-b border-[#3B1013]">
+          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+              {/* Left Editorial Headline & Entry Actions */}
+              <div className="lg:col-span-7 animate-header-in">
+                <div className="inline-flex items-center gap-2 border border-[#E5240A]/50 bg-[#3B1013] px-3 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#F6EDE8]">
+                  <span
+                    className="h-1.5 w-1.5 bg-[#E5240A]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.landing.badge}</span>
+                </div>
 
-          {/* Real Account Card (when Supabase is configured) */}
-          {supabaseConfigured && (
-            <section className="rounded-2xl border border-[#E6DDD0] bg-white p-5 sm:p-6 shadow-xs">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F2EC] px-2.5 py-0.5 text-xs font-bold text-[#14452F]">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Supabase Cloud
+                <div
+                  className="mt-6 h-[2px] w-20 bg-[#E5240A] animate-hero-rule"
+                  aria-hidden="true"
+                />
+
+                <h1 className="mt-6 font-sans text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.05em] leading-[1.15] text-[#F6EDE8]">
+                  {t.landing.tagline}
+                </h1>
+
+                <p className="mt-5 max-w-2xl font-serif text-base sm:text-lg leading-relaxed text-[#EBD1BA]">
+                  {t.landing.subtitle}
+                </p>
+
+                {/* Primary Entry Actions */}
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  {supabaseConfigured && (
+                    <div className="border border-[#E5240A]/40 bg-[#3B1013] p-5 flex flex-col justify-between">
+                      <div>
+                        <div className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                          <ShieldCheck
+                            className="h-3.5 w-3.5 text-[#E5240A]"
+                            aria-hidden="true"
+                          />
+                          <span>Supabase Cloud</span>
+                        </div>
+                        <h2 className="mt-2.5 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#F6EDE8]">
+                          {t.landing.loginTitle}
+                        </h2>
+                        <p className="mt-1.5 font-serif text-xs sm:text-sm text-[#EBD1BA]/90 leading-relaxed">
+                          {t.landing.loginDesc}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('auth')}
+                        className="mt-5 inline-flex w-full min-h-[50px] items-center justify-between gap-2 rounded-none border border-[#E5240A] bg-[#E5240A] px-5 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#C41D07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6EDE8] cursor-pointer"
+                      >
+                        <span>{t.landing.loginCta}</span>
+                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )}
+
+                  <div
+                    className={`border border-[#F6EDE8]/20 bg-[#161110] p-5 flex flex-col justify-between ${
+                      !supabaseConfigured ? 'sm:col-span-2' : ''
+                    }`}
+                  >
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                        <WifiOff
+                          className="h-3.5 w-3.5 text-[#E5240A]"
+                          aria-hidden="true"
+                        />
+                        <span>{t.app.demoBadge}</span>
+                      </div>
+                      <h2 className="mt-2.5 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#F6EDE8]">
+                        {t.landing.exploreDemoTitle}
+                      </h2>
+                      <p className="mt-1.5 font-serif text-xs sm:text-sm text-[#EBD1BA]/90 leading-relaxed">
+                        {t.landing.exploreDemoDesc}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('demo')}
+                      className="mt-5 inline-flex w-full min-h-[50px] items-center justify-between gap-2 rounded-none border border-[#F6EDE8]/40 bg-[#F6EDE8] px-5 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#000000] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#EBD1BA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] cursor-pointer"
+                    >
+                      <span>{t.landing.exploreDemoCta}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </button>
                   </div>
-                  <h3 className="mt-2.5 text-lg font-bold text-[#16221B]">
-                    {t.landing.loginTitle}
-                  </h3>
-                  <p className="mt-1 text-sm text-[#5B6B61]">
-                    {t.landing.loginDesc}
+                </div>
+
+                <p className="mt-4 font-serif text-xs text-[#EBD1BA]/80">
+                  {t.landing.demoOfflineNote}
+                </p>
+              </div>
+
+              {/* Right Architectural Ledger Specimen */}
+              <div className="lg:col-span-5">
+                <div className="border border-[#E5240A]/35 bg-[#3B1013] p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#F6EDE8]/15 pb-4">
+                    <div>
+                      <p className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                        LIVE LEDGER SPECIMEN
+                      </p>
+                      <p className="mt-0.5 font-sans text-sm font-bold uppercase tracking-[0.05em] text-[#F6EDE8]">
+                        {t.landing.title} · RAMESH MAJHI
+                      </p>
+                    </div>
+                    <span className="border border-[#E5240A]/50 bg-[#000000] px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#F6EDE8]">
+                      CONFIRMED
+                    </span>
+                  </div>
+
+                  {/* Voice Transcript Strip */}
+                  <div className="mt-5 border border-[#F6EDE8]/15 bg-[#000000] p-4">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#E5240A] bg-[#E5240A] text-[#F6EDE8]">
+                        <Mic className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                          VOICE ENTRY · ଓଡ଼ିଆ / हिन्दी / EN
+                        </p>
+                        <p className="mt-1 font-serif text-sm text-[#F6EDE8]">
+                          &ldquo;Today 8 hours work, ₹600 daily wage&rdquo;
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tabular Rupee Breakdown */}
+                  <div className="mt-5 grid grid-cols-3 border border-[#F6EDE8]/15 divide-x divide-[#F6EDE8]/15 bg-[#000000]/50">
+                    <div className="p-3.5">
+                      <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                        Earned
+                      </p>
+                      <p className="mt-1.5 font-money text-base sm:text-lg font-bold text-[#F6EDE8]">
+                        ₹8,300
+                      </p>
+                    </div>
+                    <div className="p-3.5">
+                      <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                        Paid
+                      </p>
+                      <p className="mt-1.5 font-money text-base sm:text-lg font-bold text-[#F6EDE8]">
+                        ₹4,700
+                      </p>
+                    </div>
+                    <div className="bg-[#E5240A]/20 p-3.5">
+                      <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#F6EDE8]">
+                        Balance Due
+                      </p>
+                      <p className="mt-1.5 font-money text-base sm:text-lg font-bold text-[#F6EDE8]">
+                        ₹3,350
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-[#F6EDE8]/15 pt-4 font-sans text-[11px] font-bold uppercase tracking-[0.06em] text-[#EBD1BA]">
+                    <span>0% DOUBLE DEDUCTION</span>
+                    <span className="text-[#F6EDE8]">ADVANCE SEPARATED</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. HUMAN STORYTELLING — Warm Ivory */}
+        <section className="bg-[#F6EDE8] text-[#161110] border-b border-[#3B1013]/15">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#E5240A]">
+                  01 / WHY KAAMHISAAB EXISTS
+                </p>
+                <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] leading-tight text-[#3B1013]">
+                  EVERY HOUR EARNED DESERVES AN UNBREAKABLE RECORD.
+                </h2>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5 font-serif text-base sm:text-lg leading-relaxed text-[#161110]">
+                <p>
+                  Across construction sites, farms, workshops, and households, millions of daily
+                  wage earners rely on memory or torn paper slips to track their livelihood. When
+                  advances, overtime, and partial cash payments mix together, workers lose what
+                  they rightfully earned.
+                </p>
+                <p className="text-[#5C4A46]">
+                  KaamHisaab turns a ten-second spoken note in Odia, Hindi, or English into an
+                  accurate, permanent financial ledger — keeping earned wages, cash payments, and
+                  advances cleanly separated.
+                </p>
+
+                <div className="mt-6 border-l-2 border-[#E5240A] bg-[#F2E5DE] p-5">
+                  <p className="font-serif text-sm sm:text-base italic text-[#3B1013]">
+                    &ldquo;Before, I never knew how much advance was already cut from my weekly
+                    wage. Now every shift and every rupee sits clearly in front of me.&rdquo;
+                  </p>
+                  <p className="mt-2 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#5C4A46]">
+                    RAMESH MAJHI · SAMPLE MASON LEDGER IN DEMO MODE
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('auth')}
-                className="mt-4 inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#14452F] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#1B5E3F] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14452F] focus-visible:ring-offset-2 cursor-pointer"
-              >
-                <span>{t.landing.loginCta}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </section>
-          )}
-
-          {/* Explore Demo Card (always available) */}
-          <section className="rounded-2xl border border-[#E6DDD0] bg-[#F3EDE2] p-5 sm:p-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF3C7] border border-[#D97706]/30 px-2.5 py-0.5 text-xs font-bold text-[#92400E]">
-                <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-                {t.app.demoBadge}
-              </div>
-              <h3 className="mt-2.5 text-lg font-bold text-[#16221B]">
-                {t.landing.exploreDemoTitle}
-              </h3>
-              <p className="mt-1 text-sm text-[#334239]">
-                {t.landing.exploreDemoDesc}
-              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('demo')}
-              className="mt-4 inline-flex w-full min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#C26D1F] px-6 py-3 text-base font-bold text-white transition-colors hover:bg-[#A65916] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C26D1F] focus-visible:ring-offset-2 cursor-pointer"
-            >
-              <span>{t.landing.exploreDemoCta}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <p className="mt-2.5 text-xs font-medium text-[#5B6B61]">
-              {t.landing.demoOfflineNote}
-            </p>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <footer className="mx-auto w-full max-w-xl border-t border-[#E6DDD0] pt-4 text-xs text-[#5B6B61] flex flex-wrap items-center justify-between gap-2">
-          <span>{t.app.name} · Build for Bharat</span>
-          <span>{t.app.tagline}</span>
-        </footer>
+        {/* 3. HOW KAAMHISAAB WORKS — Soft Blush */}
+        <section className="bg-[#F2E5DE] text-[#161110] border-b border-[#3B1013]/15">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="max-w-2xl">
+              <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#E5240A]">
+                02 / HOW KAAMHISAAB WORKS
+              </p>
+              <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] text-[#3B1013]">
+                THREE STEPS FROM SPOKEN WORD TO VERIFIED BALANCE.
+              </h2>
+            </div>
+
+            <div className="mt-10 grid border border-[#3B1013]/20 bg-[#F6EDE8] divide-y divide-[#3B1013]/20 lg:grid-cols-3 lg:divide-y-0 lg:divide-x">
+              <div className="p-6 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="font-money text-xs font-bold text-[#E5240A]">01</span>
+                  <Mic className="h-5 w-5 text-[#3B1013]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-sans text-base font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  SPEAK OR ENTER NATURALLY
+                </h3>
+                <p className="mt-2.5 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  Tap the microphone and speak in Odia, Hindi, Hinglish, or English — or log shifts
+                  and payments directly with large touch controls.
+                </p>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="font-money text-xs font-bold text-[#E5240A]">02</span>
+                  <CheckCircle2 className="h-5 w-5 text-[#3B1013]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-sans text-base font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  REVIEW BEFORE SAVING
+                </h3>
+                <p className="mt-2.5 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  Nothing is saved behind your back. Inspect the parsed date, employer, hours, and
+                  rupee amount, edit if needed, then confirm.
+                </p>
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <div className="flex items-center justify-between">
+                  <span className="font-money text-xs font-bold text-[#E5240A]">03</span>
+                  <Calculator className="h-5 w-5 text-[#3B1013]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 font-sans text-base font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  TRACK EXACT BALANCE DUE
+                </h3>
+                <p className="mt-2.5 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  See total earnings, cash received, open advances, and net payable balance per
+                  employer — audited to the last rupee.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. VOICE SHOWCASE — Deep Maroon */}
+        <section className="bg-[#3B1013] text-[#F6EDE8] border-b border-[#000000]">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div className="max-w-2xl">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#E5240A]">
+                  03 / TRILINGUAL VOICE ENGINE
+                </p>
+                <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] text-[#F6EDE8]">
+                  SPEAK IN YOUR OWN LANGUAGE.
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-2 border border-[#F6EDE8]/25 bg-[#000000] px-4 py-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#EBD1BA]">
+                <Volume2 className="h-4 w-4 text-[#E5240A]" aria-hidden="true" />
+                <span>VOICE CONFIRMATION READBACK</span>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              {VOICE_SPECIMENS.map((item) => (
+                <article
+                  key={item.langLabel}
+                  className="border border-[#F6EDE8]/20 bg-[#000000] p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 border-b border-[#F6EDE8]/15 pb-3">
+                      <span className="font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-[#EBD1BA]">
+                        {item.langLabel}
+                      </span>
+                      <span className="border border-[#E5240A]/50 px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#E5240A]">
+                        {item.intent}
+                      </span>
+                    </div>
+                    <p
+                      lang={item.langCode}
+                      className="mt-5 font-serif text-base sm:text-lg leading-relaxed text-[#F6EDE8]"
+                    >
+                      {item.spoken}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-baseline justify-between border-t border-[#F6EDE8]/15 pt-4">
+                    <span className="font-serif text-xs text-[#EBD1BA]">{item.detail}</span>
+                    <span className="font-money text-lg font-bold text-[#F6EDE8]">
+                      {item.amount}
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. CORE FEATURES — Warm Ivory */}
+        <section className="bg-[#F6EDE8] text-[#161110] border-b border-[#3B1013]/15">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="max-w-2xl">
+              <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#E5240A]">
+                04 / BUILT FOR DAILY WAGE REALITY
+              </p>
+              <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] text-[#3B1013]">
+                DISCIPLINED ACCOUNTING WITHOUT COMPLEXITY.
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <Mic className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  {t.landing.highlights.voiceFirst.title}
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  {t.landing.highlights.voiceFirst.desc}
+                </p>
+              </div>
+
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <BookOpen className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  {t.landing.highlights.transparentLedger.title}
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  {t.landing.highlights.transparentLedger.desc}
+                </p>
+              </div>
+
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <Smartphone className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  {t.landing.highlights.offlineReady.title}
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  {t.landing.highlights.offlineReady.desc}
+                </p>
+              </div>
+
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <Clock className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  OVERTIME &amp; SHIFT RATES
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  Record standard hours alongside overtime pay so extra work on site is always
+                  counted accurately.
+                </p>
+              </div>
+
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <Globe2 className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  MULTI-EMPLOYER TRACKING
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  Work with multiple contractors or sites and view clean per-employer balances and
+                  monthly summaries.
+                </p>
+              </div>
+
+              <div className="border border-[#3B1013]/20 bg-[#F2E5DE] p-6">
+                <Lock className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
+                <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                  PRIVATE &amp; EXPORTABLE
+                </h3>
+                <p className="mt-2 font-serif text-sm leading-relaxed text-[#5C4A46]">
+                  Your ledger is isolated to your account and can be exported as JSON whenever you
+                  need a personal backup.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. TRUST & ACCESSIBILITY — Warm Muted Cream */}
+        <section className="bg-[#EBD1BA] text-[#161110] border-b border-[#3B1013]/20">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#3B1013]">
+                  05 / ACCESSIBILITY &amp; TRUST
+                </p>
+                <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] text-[#3B1013]">
+                  HIGH CONTRAST. ZERO GUESSWORK.
+                </h2>
+              </div>
+
+              <div className="lg:col-span-7 grid gap-4 sm:grid-cols-3">
+                <div className="border border-[#3B1013]/25 bg-[#F6EDE8] p-5">
+                  <p className="font-money text-2xl font-bold text-[#3B1013]">48px+</p>
+                  <p className="mt-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                    LARGE TOUCH TARGETS
+                  </p>
+                  <p className="mt-1.5 font-serif text-xs text-[#5C4A46]">
+                    Designed for quick one-handed use on any phone screen.
+                  </p>
+                </div>
+
+                <div className="border border-[#3B1013]/25 bg-[#F6EDE8] p-5">
+                  <p className="font-money text-2xl font-bold text-[#3B1013]">3 LANG</p>
+                  <p className="mt-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                    ODIA · HINDI · ENGLISH
+                  </p>
+                  <p className="mt-1.5 font-serif text-xs text-[#5C4A46]">
+                    Switch interface and voice parsing anytime in one tap.
+                  </p>
+                </div>
+
+                <div className="border border-[#3B1013]/25 bg-[#F6EDE8] p-5">
+                  <p className="font-money text-2xl font-bold text-[#3B1013]">100%</p>
+                  <p className="mt-2 font-sans text-xs font-bold uppercase tracking-[0.06em] text-[#3B1013]">
+                    CONFIRM BEFORE SAVE
+                  </p>
+                  <p className="mt-1.5 font-serif text-xs text-[#5C4A46]">
+                    Voice entries always wait for your explicit approval.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FINAL CTA — Obsidian Dark */}
+        <section className="bg-[#000000] text-[#F6EDE8] border-b border-[#3B1013]">
+          <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-12">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="font-sans text-xs font-bold uppercase tracking-[0.1em] text-[#E5240A]">
+                  READY TO BEGIN
+                </p>
+                <h2 className="mt-3 font-sans text-2xl sm:text-3xl font-bold uppercase tracking-[0.05em] text-[#F6EDE8]">
+                  KEEP YOUR WORK &amp; WAGES IN YOUR OWN HANDS.
+                </h2>
+                <p className="mt-3 font-serif text-sm sm:text-base text-[#EBD1BA]">
+                  {t.landing.demoOfflineNote}
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('demo')}
+                  className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-none border border-[#F6EDE8] bg-[#F6EDE8] px-6 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#000000] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#EBD1BA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] cursor-pointer"
+                >
+                  <span>Try Interactive Demo</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                {supabaseConfigured && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('auth')}
+                    className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-none border border-[#E5240A] bg-[#E5240A] px-6 py-3 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#F6EDE8] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:bg-[#C41D07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F6EDE8] cursor-pointer"
+                  >
+                    <span>Open Personal Account</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      {/* 8. EDITORIAL FOOTER */}
+      <footer className="bg-[#000000] text-[#EBD1BA]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 sm:px-8 lg:px-12 font-sans text-xs font-bold uppercase tracking-[0.06em]">
+          <span className="text-[#F6EDE8]">
+            {t.app.name} · Build for Bharat
+          </span>
+          <span>କାମହିସାବ · कामहिसाब</span>
+          <span>{t.app.tagline}</span>
+        </div>
+      </footer>
     </div>
   );
 }

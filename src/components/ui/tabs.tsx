@@ -101,7 +101,7 @@ export const TabsList = React.forwardRef<
       role="tablist"
       onKeyDown={handleKeyDown}
       className={cn(
-        "inline-flex w-full sm:w-auto items-center gap-1 overflow-x-auto rounded-2xl border border-[#E6DDD0] bg-[#F3EDE2] p-1.5",
+        "inline-flex w-full sm:w-auto items-center gap-1 overflow-x-auto rounded-none border border-[#3B1013]/20 bg-[#F2E5DE] p-1",
         className,
       )}
       {...props}
@@ -135,12 +135,12 @@ export const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>
           onClick?.(event);
         }}
         className={cn(
-          "inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all duration-150 cursor-pointer",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3F]",
+          "inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-2 rounded-none px-4 py-2 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A]",
           "disabled:pointer-events-none disabled:opacity-50",
           isActive
-            ? "bg-[#14452F] text-white shadow-sm"
-            : "text-[#334239] hover:bg-white/70 hover:text-[#14452F]",
+            ? "bg-[#3B1013] text-[#F6EDE8]"
+            : "text-[#3B1013] hover:bg-[#EBD1BA]/65 hover:text-[#000000]",
           className,
         )}
         {...props}

@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Adds subtle hover border and elevation when the card is clickable or highlighted. */
+  /** Adds crisp editorial border highlight when the card is clickable or highlighted. */
   interactive?: boolean;
 }
 
@@ -11,9 +11,9 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        "rounded-2xl border border-[#E6DDD0] bg-white text-[#16221B] shadow-[0_1px_3px_rgba(20,69,47,0.05)]",
+        "rounded-none border border-[#3B1013]/16 bg-[#FFFCFA] text-[#161110] shadow-none",
         interactive &&
-          "transition-all duration-150 hover:border-[#1B5E3F]/35 hover:shadow-[0_6px_18px_rgba(20,69,47,0.08)]",
+          "transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:border-[#E5240A]/45",
         className,
       )}
       {...props}
@@ -41,7 +41,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-lg font-bold tracking-tight text-[#16221B] leading-snug",
+      "font-sans text-base sm:text-lg font-bold uppercase tracking-[0.05em] text-[#3B1013] leading-snug",
       className,
     )}
     {...props}
@@ -55,7 +55,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-[#5B6B61] leading-relaxed", className)}
+    className={cn("font-serif text-sm text-[#5C4A46] leading-relaxed", className)}
     {...props}
   />
 ));

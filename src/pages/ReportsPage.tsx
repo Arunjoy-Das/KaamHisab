@@ -39,11 +39,16 @@ export function ReportsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+      <div className="border-b border-[#3B1013]/16 pb-4">
+        <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+          {t.nav.reports}
+        </p>
+        <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
           {t.reports.title}
         </h1>
-        <p className="text-sm text-[#5B6B61] mt-1">{t.reports.subtitle}</p>
+        <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
+          {t.reports.subtitle}
+        </p>
       </div>
 
       <Tabs
@@ -62,7 +67,7 @@ export function ReportsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BarChart3
-                  className="h-5 w-5 text-[#14452F]"
+                  className="h-5 w-5 text-[#E5240A]"
                   aria-hidden="true"
                 />
                 <span>{t.reports.earningsVsPayments}</span>
@@ -83,17 +88,17 @@ export function ReportsPage() {
                     >
                       <CartesianGrid
                         strokeDasharray="3 3"
-                        stroke="#E6DDD0"
+                        stroke="rgba(59, 16, 19, 0.16)"
                         vertical={false}
                       />
                       <XAxis
                         dataKey="label"
-                        tick={{ fontSize: 12, fill: '#5B6B61' }}
-                        axisLine={{ stroke: '#E6DDD0' }}
+                        tick={{ fontSize: 12, fill: '#5C4A46' }}
+                        axisLine={{ stroke: 'rgba(59, 16, 19, 0.25)' }}
                         tickLine={false}
                       />
                       <YAxis
-                        tick={{ fontSize: 12, fill: '#5B6B61' }}
+                        tick={{ fontSize: 12, fill: '#5C4A46' }}
                         axisLine={false}
                         tickLine={false}
                         tickFormatter={(v: number) => `₹${v}`}
@@ -101,29 +106,31 @@ export function ReportsPage() {
                       <Tooltip
                         formatter={(value: number) => formatINR(value)}
                         contentStyle={{
-                          borderRadius: '12px',
-                          borderColor: '#E6DDD0',
-                          backgroundColor: '#FFFFFF',
+                          borderRadius: '0px',
+                          borderColor: '#3B1013',
+                          backgroundColor: '#FFFCFA',
                         }}
                       />
                       <Legend />
                       <Bar
                         dataKey="totalEarnings"
                         name={t.financial.totalEarnings}
-                        fill="#14452F"
-                        radius={[6, 6, 0, 0]}
+                        fill="#3B1013"
+                        radius={[0, 0, 0, 0]}
                       />
                       <Bar
                         dataKey="wagePayments"
                         name={t.financial.paymentsReceived}
-                        fill="#277952"
-                        radius={[6, 6, 0, 0]}
+                        fill="#E5240A"
+                        radius={[0, 0, 0, 0]}
                       />
                       <Bar
                         dataKey="advances"
                         name={t.financial.advances}
-                        fill="#C26D1F"
-                        radius={[6, 6, 0, 0]}
+                        fill="#EBD1BA"
+                        stroke="#3B1013"
+                        strokeWidth={1}
+                        radius={[0, 0, 0, 0]}
                       />
                     </BarChart>
                   </ResponsiveContainer>
@@ -134,52 +141,46 @@ export function ReportsPage() {
 
           {/* Period Breakdown Table */}
           <Card>
-            <CardHeader>
+            <CardHeader className="border-b border-[#3B1013]/12 mb-2">
               <CardTitle>{t.reports.earningsVsPayments}</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
               <table className="w-full min-w-[600px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E6DDD0] text-xs uppercase text-[#5B6B61]">
-                    <th className="py-2.5 pr-3 font-semibold">
-                      {t.reports.period}
-                    </th>
-                    <th className="py-2.5 px-3 font-semibold">
-                      {t.reports.days}
-                    </th>
-                    <th className="py-2.5 px-3 font-semibold">
-                      {t.reports.hours}
-                    </th>
-                    <th className="py-2.5 px-3 font-semibold text-right">
+                  <tr className="border-b border-[#3B1013]/20 font-editorial-label text-[11px] text-[#5C4A46]">
+                    <th className="py-3 pr-3">{t.reports.period}</th>
+                    <th className="py-3 px-3">{t.reports.days}</th>
+                    <th className="py-3 px-3">{t.reports.hours}</th>
+                    <th className="py-3 px-3 text-right">
                       {t.financial.totalEarnings}
                     </th>
-                    <th className="py-2.5 px-3 font-semibold text-right">
+                    <th className="py-3 px-3 text-right">
                       {t.financial.paymentsReceived}
                     </th>
-                    <th className="py-2.5 pl-3 font-semibold text-right">
+                    <th className="py-3 pl-3 text-right">
                       {t.financial.advances}
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E6DDD0]">
+                <tbody className="divide-y divide-[#3B1013]/12 font-editorial-body">
                   {activeData.map((row) => (
-                    <tr key={row.key} className="hover:bg-[#FAF7F2]/70">
-                      <td className="py-2.5 pr-3 font-semibold text-[#16221B]">
+                    <tr key={row.key} className="hover:bg-[#F2E5DE]/50">
+                      <td className="py-3 pr-3 font-sans font-bold text-xs uppercase tracking-[0.04em] text-[#161110]">
                         {row.label}
                       </td>
-                      <td className="py-2.5 px-3 text-[#334239]">
+                      <td className="py-3 px-3 text-[#5C4A46]">
                         {row.workDays}
                       </td>
-                      <td className="py-2.5 px-3 text-[#334239]">
+                      <td className="py-3 px-3 text-[#5C4A46]">
                         {row.hoursWorked + row.overtimeHours}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-money font-semibold text-[#14452F]">
+                      <td className="py-3 px-3 text-right font-money font-semibold text-[#3B1013]">
                         {formatINR(row.totalEarnings)}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-money text-[#065F46]">
+                      <td className="py-3 px-3 text-right font-money text-[#14532D]">
                         {formatINR(row.wagePayments)}
                       </td>
-                      <td className="py-2.5 pl-3 text-right font-money text-[#9A5416]">
+                      <td className="py-3 pl-3 text-right font-money text-[#A31705]">
                         {formatINR(row.advances)}
                       </td>
                     </tr>
@@ -193,10 +194,10 @@ export function ReportsPage() {
 
       {/* Employer Summary Table */}
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-[#3B1013]/12 mb-2">
           <CardTitle className="flex items-center gap-2">
             <Building2
-              className="h-5 w-5 text-[#14452F]"
+              className="h-5 w-5 text-[#E5240A]"
               aria-hidden="true"
             />
             <span>{t.reports.employerSummary}</span>
@@ -211,48 +212,44 @@ export function ReportsPage() {
           ) : (
             <table className="w-full min-w-[660px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E6DDD0] text-xs uppercase text-[#5B6B61]">
-                  <th className="py-2.5 pr-3 font-semibold">
-                    {t.common.employer}
-                  </th>
-                  <th className="py-2.5 px-3 font-semibold">{t.reports.days}</th>
-                  <th className="py-2.5 px-3 font-semibold">
-                    {t.reports.hours}
-                  </th>
-                  <th className="py-2.5 px-3 font-semibold text-right">
+                <tr className="border-b border-[#3B1013]/20 font-editorial-label text-[11px] text-[#5C4A46]">
+                  <th className="py-3 pr-3">{t.common.employer}</th>
+                  <th className="py-3 px-3">{t.reports.days}</th>
+                  <th className="py-3 px-3">{t.reports.hours}</th>
+                  <th className="py-3 px-3 text-right">
                     {t.financial.totalEarnings}
                   </th>
-                  <th className="py-2.5 px-3 font-semibold text-right">
+                  <th className="py-3 px-3 text-right">
                     {t.financial.paymentsReceived}
                   </th>
-                  <th className="py-2.5 px-3 font-semibold text-right">
+                  <th className="py-3 px-3 text-right">
                     {t.financial.openAdvances}
                   </th>
-                  <th className="py-2.5 pl-3 font-semibold text-right">
+                  <th className="py-3 pl-3 text-right">
                     {t.financial.outstandingBalance}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6DDD0]">
+              <tbody className="divide-y divide-[#3B1013]/12 font-editorial-body">
                 {employerBreakdown.map((emp) => (
-                  <tr key={emp.employerId} className="hover:bg-[#FAF7F2]/70">
-                    <td className="py-3 pr-3 font-bold text-[#16221B]">
+                  <tr key={emp.employerId} className="hover:bg-[#F2E5DE]/50">
+                    <td className="py-3.5 pr-3 font-sans font-bold text-xs uppercase tracking-[0.04em] text-[#161110]">
                       {emp.employerName}
                     </td>
-                    <td className="py-3 px-3 text-[#334239]">{emp.workDays}</td>
-                    <td className="py-3 px-3 text-[#334239]">
+                    <td className="py-3.5 px-3 text-[#5C4A46]">{emp.workDays}</td>
+                    <td className="py-3.5 px-3 text-[#5C4A46]">
                       {emp.totalHoursWorked + emp.totalOvertimeHours}
                     </td>
-                    <td className="py-3 px-3 text-right font-money text-[#14452F] font-semibold">
+                    <td className="py-3.5 px-3 text-right font-money text-[#3B1013] font-semibold">
                       {formatINR(emp.totalEarnings)}
                     </td>
-                    <td className="py-3 px-3 text-right font-money text-[#065F46]">
+                    <td className="py-3.5 px-3 text-right font-money text-[#14532D]">
                       {formatINR(emp.wagePayments)}
                     </td>
-                    <td className="py-3 px-3 text-right font-money text-[#9A5416]">
+                    <td className="py-3.5 px-3 text-right font-money text-[#A31705]">
                       {formatINR(emp.openAdvanceBalance)}
                     </td>
-                    <td className="py-3 pl-3 text-right font-money font-bold text-[#14452F]">
+                    <td className="py-3.5 pl-3 text-right font-money font-bold text-[#3B1013]">
                       {formatINR(emp.outstandingBalance)}
                     </td>
                   </tr>

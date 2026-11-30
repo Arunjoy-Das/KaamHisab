@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  Loader2,
   Mic,
   MicOff,
   RotateCcw,
@@ -42,6 +43,8 @@ export interface VoiceAssistantPanelProps {
   onExpandWorkspace?: () => void;
 }
 
+const WAVEFORM_HEIGHTS = [12, 22, 16, 30, 20, 34, 18, 28, 22, 32, 16, 26, 18, 22, 14];
+
 export function VoiceAssistantPanel({
   compact = false,
   onNavigateToManual,
@@ -72,32 +75,58 @@ export function VoiceAssistantPanel({
   );
 
   const isListening = voice.status === 'listening';
+  const isProcessing = voice.status === 'processing';
   const isConfirming = voice.status === 'confirming' && voice.parseResult !== null;
+  const isSpeaking = voice.isSpeaking;
+  const isErrorState = voice.status === 'error' || !voice.isRecognitionSupported;
+
+  const visualStageState:
+    | 'listening'
+    | 'processing'
+    | 'speaking'
+    | 'confirming'
+    | 'error'
+    | 'idle' = isListening
+    ? 'listening'
+    : isProcessing
+      ? 'processing'
+      : isSpeaking
+        ? 'speaking'
+        : isConfirming
+          ? 'confirming'
+          : isErrorState
+            ? 'error'
+            : 'idle';
 
   const statusBadge = useMemo(() => {
     if (isListening) {
-      return { variant: 'success' as const, label: t.voice.statusListening };
+      return { variant: 'destructive' as const, label: t.voice.statusListening };
     }
-    if (voice.status === 'processing') {
+    if (isProcessing) {
       return { variant: 'default' as const, label: t.voice.statusProcessing };
+    }
+    if (isSpeaking) {
+      return { variant: 'warning' as const, label: t.voice.replayResponse };
     }
     if (isConfirming) {
       return { variant: 'warning' as const, label: t.voice.statusConfirming };
     }
-    if (voice.status === 'error' || !voice.isRecognitionSupported) {
+    if (isErrorState) {
       return { variant: 'warning' as const, label: t.voice.statusError };
     }
     return { variant: 'default' as const, label: t.voice.statusIdle };
   }, [
     isConfirming,
+    isErrorState,
     isListening,
+    isProcessing,
+    isSpeaking,
+    t.voice.replayResponse,
     t.voice.statusConfirming,
     t.voice.statusError,
     t.voice.statusIdle,
     t.voice.statusListening,
     t.voice.statusProcessing,
-    voice.isRecognitionSupported,
-    voice.status,
   ]);
 
   const latestAssistantTurn = useMemo(() => {
@@ -144,51 +173,83 @@ export function VoiceAssistantPanel({
     return 'work';
   };
 
-  const renderWaveform = () => (
-    <div
-      aria-hidden="true"
-      className="flex items-center justify-center gap-1.5 h-8"
-    >
-      {[14, 24, 18, 28, 20, 26, 15, 22, 16].map((heightPx, idx) => (
-        <span
-          key={idx}
-          style={{
-            height: isListening ? `${heightPx}px` : '6px',
-            animationDelay: `${idx * 110}ms`,
-          }}
-          className={cn(
-            'w-1.5 rounded-full origin-center transition-all duration-200',
-            isListening
-              ? cn(
-                  'animate-voice-wave',
-                  idx % 3 === 0
-                    ? 'bg-[#14452F]'
-                    : idx % 3 === 1
-                      ? 'bg-[#C26D1F]'
-                      : 'bg-[#D4A017]',
-                )
-              : 'bg-[#D5C8B6]',
-          )}
-        />
-      ))}
-    </div>
-  );
+  const renderWaveform = () => {
+    const isAnimated = isListening || isSpeaking;
+    return (
+      <div
+        aria-hidden="true"
+        className="flex items-center justify-center sm:justify-start gap-1.5 h-10 px-1"
+      >
+        {WAVEFORM_HEIGHTS.map((heightPx, idx) => {
+          const barHeight = isAnimated
+            ? `${heightPx}px`
+            : isProcessing
+              ? `${Math.max(10, Math.round(heightPx * 0.55))}px`
+              : isConfirming
+                ? `${Math.max(8, Math.round(heightPx * 0.45))}px`
+                : '6px';
+
+          return (
+            <span
+              key={idx}
+              style={{
+                height: barHeight,
+                animationDelay: `${idx * 85}ms`,
+              }}
+              className={cn(
+                'w-1.5 rounded-none origin-center transition-all duration-200 ease-[cubic-bezier(0.33,1,0.68,1)]',
+                isListening
+                  ? cn(
+                      'animate-voice-wave',
+                      idx % 3 === 0
+                        ? 'bg-[#E5240A]'
+                        : idx % 3 === 1
+                          ? 'bg-[#F6EDE8]'
+                          : 'bg-[#EBD1BA]',
+                    )
+                  : isSpeaking
+                    ? cn(
+                        'animate-voice-wave',
+                        idx % 2 === 0 ? 'bg-[#EBD1BA]' : 'bg-[#E5240A]',
+                      )
+                    : isProcessing
+                      ? 'bg-[#EBD1BA]/80'
+                      : isConfirming
+                        ? 'bg-[#EBD1BA]/65'
+                        : isErrorState
+                          ? 'bg-[#E5240A]/45'
+                          : 'bg-[#EBD1BA]/30',
+              )}
+            />
+          );
+        })}
+      </div>
+    );
+  };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Main Voice Capture + Transcript Card */}
-      <Card className="border-[#1B5E3F]/25 bg-white overflow-hidden">
-        <CardHeader className="border-b border-[#E6DDD0] bg-[#F2F8F5]/70 pb-4">
+      <Card className="border-[#3B1013]/25 bg-[#F6EDE8] overflow-hidden rounded-none">
+        <CardHeader className="border-b border-[#3B1013]/15 bg-[#F2E5DE] pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <CardTitle className="text-[#14452F] flex items-center gap-2">
-                  <Sparkles className="h-5 w-5 text-[#C26D1F]" aria-hidden="true" />
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <CardTitle
+                  lang={language}
+                  className="font-editorial-display text-[#3B1013] flex items-center gap-2"
+                >
+                  <Sparkles
+                    className="h-4 w-4 text-[#E5240A] shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{t.voice.title}</span>
                 </CardTitle>
                 <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
               </div>
-              <CardDescription>{t.voice.subtitle}</CardDescription>
+              <CardDescription lang={language} className="font-editorial-body text-[#5C4A46]">
+                {t.voice.subtitle}
+              </CardDescription>
             </div>
 
             {compact && onExpandWorkspace && (
@@ -204,77 +265,147 @@ export function VoiceAssistantPanel({
           </div>
         </CardHeader>
 
-        <CardContent className="p-5 sm:p-6 space-y-5">
-          {/* Mic + Waveform Hero Row */}
-          <div className="flex flex-col sm:flex-row items-center gap-5 rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2] p-4 sm:p-5">
-            <div className="relative flex flex-col items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={handleMicToggle}
-                aria-label={isListening ? t.voice.stopMic : t.voice.startMic}
-                aria-pressed={isListening}
-                className={cn(
-                  'relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-full text-white shadow-md transition-all duration-200 cursor-pointer',
-                  'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1B5E3F]/40',
-                  isListening
-                    ? 'bg-[#B91C1C] hover:bg-[#991B1B] animate-pulse-ring'
-                    : 'bg-[#14452F] hover:bg-[#1B5E3F]',
-                )}
-              >
-                {isListening ? (
-                  <MicOff className="h-8 w-8" aria-hidden="true" />
-                ) : (
-                  <Mic className="h-8 w-8" aria-hidden="true" />
-                )}
-              </button>
-              <span className="text-xs font-bold text-[#14452F] text-center">
-                {isListening ? t.voice.stopMic : t.voice.tapToSpeak}
-              </span>
-            </div>
-
-            <div className="flex-1 w-full space-y-2.5 text-center sm:text-left">
-              <div className="flex items-center justify-center sm:justify-between gap-3 flex-wrap">
-                {renderWaveform()}
-                {latestAssistantTurn && voice.isSynthesisSupported && (
-                  <Button
+        <CardContent className="p-5 sm:p-6 space-y-6">
+          {/* Cinematic Dark Editorial Mic & Equalizer Stage */}
+          <div
+            data-voice-state={visualStageState}
+            className={cn(
+              'relative overflow-hidden rounded-none border border-l-4 bg-[#000000] text-[#F6EDE8] p-5 sm:p-6 transition-colors duration-300 ease-[cubic-bezier(0.33,1,0.68,1)]',
+              isListening
+                ? 'border-[#E5240A] border-l-[#E5240A]'
+                : isSpeaking
+                  ? 'border-[#EBD1BA]/50 border-l-[#EBD1BA]'
+                  : isConfirming
+                    ? 'border-[#EBD1BA]/40 border-l-[#EBD1BA]'
+                    : isErrorState
+                      ? 'border-[#E5240A]/45 border-l-[#E5240A]'
+                      : 'border-[#3B1013] border-l-[#E5240A]',
+            )}
+          >
+            <div className="relative flex flex-col sm:flex-row items-center gap-6">
+              {/* Architectural Terracotta Mic Trigger */}
+              <div className="relative flex flex-col items-center gap-2.5 shrink-0">
+                <div
+                  className={cn(
+                    'p-1.5 border transition-colors duration-200',
+                    isListening
+                      ? 'border-[#E5240A] bg-[#3B1013]/70'
+                      : isSpeaking
+                        ? 'border-[#EBD1BA]/70 bg-[#3B1013]/50'
+                        : 'border-[#EBD1BA]/25 bg-[#161110]',
+                  )}
+                >
+                  <button
                     type="button"
-                    variant="secondary"
-                    size="sm"
-                    onClick={() =>
-                      voice.isSpeaking
-                        ? voice.stopVoicePlayback()
-                        : voice.speak(latestAssistantTurn.text)
-                    }
-                  >
-                    {voice.isSpeaking ? (
-                      <>
-                        <VolumeX className="h-4 w-4" aria-hidden="true" />
-                        <span>{t.voice.stopSpeaking}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="h-4 w-4" aria-hidden="true" />
-                        <span>{t.voice.replayResponse}</span>
-                      </>
+                    onClick={handleMicToggle}
+                    aria-label={isListening ? t.voice.stopMic : t.voice.startMic}
+                    aria-pressed={isListening}
+                    className={cn(
+                      'relative flex h-20 w-20 sm:h-22 sm:w-22 items-center justify-center rounded-[2px] text-[#F6EDE8] transition-all duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] cursor-pointer',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5240A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#000000]',
+                      isListening
+                        ? 'bg-[#E5240A] hover:bg-[#C41D07] border border-[#F6EDE8] animate-pulse-ring'
+                        : isProcessing
+                          ? 'bg-[#3B1013] hover:bg-[#4E181C] border border-[#E5240A]'
+                          : isConfirming
+                            ? 'bg-[#3B1013] hover:bg-[#4E181C] border border-[#EBD1BA]/50'
+                            : isErrorState
+                              ? 'bg-[#3B1013] hover:bg-[#E5240A] border border-[#E5240A]/70'
+                              : 'bg-[#E5240A] hover:bg-[#C41D07] border border-[#F6EDE8]/20',
                     )}
-                  </Button>
-                )}
+                  >
+                    {isListening ? (
+                      <MicOff className="h-8 w-8" aria-hidden="true" />
+                    ) : isProcessing ? (
+                      <Loader2 className="h-8 w-8 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    ) : (
+                      <Mic className="h-8 w-8" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+
+                <span
+                  lang={language}
+                  className="font-editorial-label text-[11px] text-[#EBD1BA] text-center"
+                >
+                  {isListening ? t.voice.stopMic : t.voice.tapToSpeak}
+                </span>
               </div>
 
-              {voice.interimTranscript && (
-                <p
-                  aria-live="polite"
-                  className="rounded-xl border border-[#1B5E3F]/20 bg-white px-3 py-2 text-sm italic text-[#334239]"
-                >
-                  {voice.interimTranscript}
-                </p>
-              )}
+              {/* Waveform + State Readout + Interim Transcript */}
+              <div className="flex-1 w-full space-y-3 text-center sm:text-left">
+                <div className="flex items-center justify-center sm:justify-between gap-3 flex-wrap">
+                  {renderWaveform()}
 
-              {!voice.isRecognitionSupported && !voice.errorMessage && (
-                <p className="text-xs sm:text-sm text-[#9A5416] font-medium">
-                  {t.errors['not-supported']} {t.errors.manualEditHint}
-                </p>
-              )}
+                  {latestAssistantTurn && voice.isSynthesisSupported && (
+                    <Button
+                      type="button"
+                      variant={isSpeaking ? 'destructive' : 'amber'}
+                      size="sm"
+                      onClick={() =>
+                        isSpeaking
+                          ? voice.stopVoicePlayback()
+                          : voice.speak(latestAssistantTurn.text)
+                      }
+                    >
+                      {isSpeaking ? (
+                        <>
+                          <VolumeX className="h-4 w-4" aria-hidden="true" />
+                          <span>{t.voice.stopSpeaking}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-4 w-4" aria-hidden="true" />
+                          <span>{t.voice.replayResponse}</span>
+                        </>
+                      )}
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 border-t border-[#EBD1BA]/15 pt-2.5">
+                  <span
+                    className={cn(
+                      'inline-block h-2 w-2 rounded-none',
+                      isListening
+                        ? 'bg-[#E5240A]'
+                        : isSpeaking
+                          ? 'bg-[#EBD1BA]'
+                          : isConfirming
+                            ? 'bg-[#EBD1BA]'
+                            : isErrorState
+                              ? 'bg-[#E5240A]'
+                              : 'bg-[#EBD1BA]/50',
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span
+                    lang={language}
+                    className="font-editorial-label text-[11px] text-[#F6EDE8]/90"
+                  >
+                    {statusBadge.label}
+                  </span>
+                </div>
+
+                {voice.interimTranscript && (
+                  <p
+                    aria-live="polite"
+                    lang={language}
+                    className="rounded-none border border-[#E5240A]/45 bg-[#3B1013]/65 px-3.5 py-2.5 font-editorial-body text-sm italic text-[#F6EDE8]"
+                  >
+                    {voice.interimTranscript}
+                  </p>
+                )}
+
+                {!voice.isRecognitionSupported && !voice.errorMessage && (
+                  <p
+                    lang={language}
+                    className="font-editorial-body text-xs sm:text-sm text-[#EBD1BA]"
+                  >
+                    {t.errors['not-supported']} {t.errors.manualEditHint}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
@@ -283,9 +414,11 @@ export function VoiceAssistantPanel({
             <Alert variant="warning">
               <AlertTriangle className="h-5 w-5" aria-hidden="true" />
               <AlertTitle>{t.voice.statusError}</AlertTitle>
-              <AlertDescription className="space-y-2">
-                <p>{voice.errorMessage}</p>
-                <p className="text-xs opacity-90">{t.errors.manualEditHint}</p>
+              <AlertDescription className="space-y-2.5">
+                <p lang={language}>{voice.errorMessage}</p>
+                <p lang={language} className="text-xs text-[#5C4A46]">
+                  {t.errors.manualEditHint}
+                </p>
                 {onNavigateToManual && (
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Button
@@ -318,14 +451,15 @@ export function VoiceAssistantPanel({
             </Label>
             <textarea
               id={compact ? 'voice-transcript-compact' : 'voice-transcript-main'}
+              lang={language}
               rows={compact ? 2 : 3}
               value={voice.editableTranscript}
               onChange={(e) => voice.setEditableTranscript(e.target.value)}
               placeholder={t.voice.transcriptPlaceholder}
-              className="w-full rounded-xl border border-[#D5C8B6] bg-white px-3.5 py-2.5 text-base text-[#16221B] placeholder:text-[#7A8A80] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B5E3F]"
+              className="w-full rounded-none border border-[#3B1013]/25 bg-[#F6EDE8] px-3.5 py-2.5 font-editorial-body text-base text-[#161110] placeholder:text-[#7D6863] transition-colors focus-visible:outline-none focus-visible:border-[#E5240A] focus-visible:ring-2 focus-visible:ring-[#E5240A]"
             />
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <Button
                   type="submit"
                   variant="primary"
@@ -357,8 +491,8 @@ export function VoiceAssistantPanel({
           </form>
 
           {/* Sample Phrases */}
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#5B6B61]">
+          <div className="space-y-2.5 border-t border-[#3B1013]/15 pt-4">
+            <p className="font-editorial-label text-[11px] text-[#5C4A46]">
               {t.voice.samplePhrasesTitle}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -366,13 +500,14 @@ export function VoiceAssistantPanel({
                 <button
                   key={sample.id}
                   type="button"
+                  lang={language}
                   onClick={() => {
                     voice.setEditableTranscript(sample.phrase);
                     voice.submitTextTranscript(sample.phrase);
                   }}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E6DDD0] bg-[#FAF7F2] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#16221B] transition-colors hover:border-[#1B5E3F]/40 hover:bg-[#E6F2EC] cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-none border border-[#3B1013]/20 bg-[#F2E5DE] px-3.5 py-2 font-editorial-body text-xs sm:text-sm text-[#161110] transition-colors duration-200 ease-[cubic-bezier(0.33,1,0.68,1)] hover:border-[#3B1013] hover:bg-[#3B1013] hover:text-[#F6EDE8] cursor-pointer group"
                 >
-                  <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#14452F] border border-[#E6DDD0]">
+                  <span className="rounded-[2px] bg-[#EBD1BA] px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#3B1013] border border-[#3B1013]/20 group-hover:border-[#EBD1BA]/40">
                     {sample.languageTag}
                   </span>
                   <span>{sample.phrase}</span>
@@ -387,16 +522,18 @@ export function VoiceAssistantPanel({
       {voice.parseResult && (
         <Card
           className={cn(
-            'border-2',
+            'rounded-none border-2 animate-dialog-in',
             voice.parseResult.needsConfirmation
-              ? 'border-[#C26D1F]/50 bg-[#FFFBEB]/40'
-              : 'border-[#1B5E3F]/30 bg-[#F2F8F5]/50',
+              ? 'border-[#E5240A] bg-[#F6EDE8]'
+              : 'border-[#3B1013] bg-[#F6EDE8]',
           )}
         >
-          <CardHeader className="pb-3">
+          <CardHeader className="border-b border-[#3B1013]/15 bg-[#F2E5DE] pb-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 flex-wrap">
-                <CardTitle>{t.voice.reviewCardTitle}</CardTitle>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <CardTitle className="font-editorial-display text-[#3B1013]">
+                  {t.voice.reviewCardTitle}
+                </CardTitle>
                 <Badge
                   variant={
                     voice.parseResult.intent === 'unknown'
@@ -409,25 +546,28 @@ export function VoiceAssistantPanel({
                   {t.voice.intentLabels[voice.parseResult.intent]}
                 </Badge>
               </div>
-              <span className="text-xs font-mono text-[#5B6B61]">
+              <span className="font-money text-xs font-bold text-[#3B1013] border border-[#3B1013]/20 bg-[#EBD1BA]/60 px-2 py-0.5">
                 {Math.round(voice.parseResult.confidence * 100)}%
               </span>
             </div>
-            <CardDescription className="text-[#16221B] font-medium pt-1">
+            <CardDescription
+              lang={language}
+              className="font-editorial-body text-[#161110] font-semibold pt-1.5"
+            >
               {voice.parseResult.summary}
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="space-y-4">
+          <CardContent className="p-5 sm:p-6 space-y-4">
             {/* Balance Query Readout */}
             {voice.parseResult.intent === 'query_balance' && (
               <Alert variant="info">
                 <AlertTitle>{t.financial.outstandingBalance}</AlertTitle>
-                <AlertDescription className="space-y-2">
-                  <p className="font-semibold">
+                <AlertDescription className="space-y-2.5">
+                  <p lang={language} className="font-semibold text-[#161110]">
                     {latestAssistantTurn?.text ?? voice.parseResult.summary}
                   </p>
-                  <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-money">
+                  <div className="flex flex-wrap gap-4 text-xs sm:text-sm font-money text-[#3B1013]">
                     <span>
                       {t.financial.totalEarnings}:{' '}
                       {formatINR(balanceSummary.totalEarnings)}
@@ -452,10 +592,12 @@ export function VoiceAssistantPanel({
                 <AlertTitle>{t.voice.missingFieldsNotice}</AlertTitle>
                 <AlertDescription className="space-y-2">
                   {voice.parseResult.followUpQuestion && (
-                    <p>{voice.parseResult.followUpQuestion}</p>
+                    <p lang={language}>{voice.parseResult.followUpQuestion}</p>
                   )}
                   {voice.parseResult.ambiguousReason && (
-                    <p className="text-xs">{voice.parseResult.ambiguousReason}</p>
+                    <p lang={language} className="text-xs text-[#5C4A46]">
+                      {voice.parseResult.ambiguousReason}
+                    </p>
                   )}
                   {voice.missingFields.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
@@ -476,8 +618,11 @@ export function VoiceAssistantPanel({
             {voice.parseResult.intent === 'log_work' &&
               voice.parseResult.suggestedDailyWage &&
               missingSet.has('dailyWage') && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C26D1F]/35 bg-[#FEF3C7]/70 px-4 py-3">
-                  <span className="text-sm font-medium text-[#9A5416]">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-[#E5240A]/40 bg-[#EBD1BA]/65 px-4 py-3">
+                  <span
+                    lang={language}
+                    className="font-editorial-body text-sm font-medium text-[#3B1013]"
+                  >
                     {formatTemplate(t.voice.suggestedWageHint, {
                       amount: voice.parseResult.suggestedDailyWage,
                     })}
@@ -512,7 +657,10 @@ export function VoiceAssistantPanel({
                       id="voice-work-date"
                       type="date"
                       error={missingSet.has('date')}
-                      className={cn(missingSet.has('date') && 'bg-[#FFFBEB] border-[#C26D1F]')}
+                      className={cn(
+                        missingSet.has('date') &&
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
+                      )}
                       value={voice.parseResult.workRecordDraft.date ?? ''}
                       onChange={(e) =>
                         voice.updateDraftField('date', e.target.value)
@@ -552,8 +700,9 @@ export function VoiceAssistantPanel({
                       step="0.5"
                       error={missingSet.has('hoursWorked')}
                       className={cn(
+                        'font-money',
                         missingSet.has('hoursWorked') &&
-                          'bg-[#FFFBEB] border-[#C26D1F]',
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
                       )}
                       value={voice.parseResult.workRecordDraft.hoursWorked ?? ''}
                       onChange={(e) =>
@@ -578,8 +727,9 @@ export function VoiceAssistantPanel({
                       step="10"
                       error={missingSet.has('dailyWage')}
                       className={cn(
+                        'font-money',
                         missingSet.has('dailyWage') &&
-                          'bg-[#FFFBEB] border-[#C26D1F]',
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
                       )}
                       value={voice.parseResult.workRecordDraft.dailyWage ?? ''}
                       onChange={(e) =>
@@ -603,6 +753,7 @@ export function VoiceAssistantPanel({
                       min={0}
                       max={24}
                       step="0.5"
+                      className="font-money"
                       value={
                         voice.parseResult.workRecordDraft.overtimeHours ?? 0
                       }
@@ -626,8 +777,9 @@ export function VoiceAssistantPanel({
                       step="10"
                       error={missingSet.has('overtimePay')}
                       className={cn(
+                        'font-money',
                         missingSet.has('overtimePay') &&
-                          'bg-[#FFFBEB] border-[#C26D1F]',
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
                       )}
                       value={voice.parseResult.workRecordDraft.overtimePay ?? ''}
                       onChange={(e) =>
@@ -657,7 +809,10 @@ export function VoiceAssistantPanel({
                       id="voice-tx-date"
                       type="date"
                       error={missingSet.has('date')}
-                      className={cn(missingSet.has('date') && 'bg-[#FFFBEB] border-[#C26D1F]')}
+                      className={cn(
+                        missingSet.has('date') &&
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
+                      )}
                       value={voice.parseResult.transactionDraft.date ?? ''}
                       onChange={(e) =>
                         voice.updateDraftField('date', e.target.value)
@@ -699,8 +854,9 @@ export function VoiceAssistantPanel({
                       step="10"
                       error={missingSet.has('amount')}
                       className={cn(
+                        'font-money',
                         missingSet.has('amount') &&
-                          'bg-[#FFFBEB] border-[#C26D1F]',
+                          'bg-[#EBD1BA]/35 border-[#E5240A]',
                       )}
                       value={voice.parseResult.transactionDraft.amount ?? ''}
                       onChange={(e) =>
@@ -738,6 +894,7 @@ export function VoiceAssistantPanel({
                     <Label htmlFor="voice-tx-desc">{t.common.description}</Label>
                     <Input
                       id="voice-tx-desc"
+                      lang={language}
                       value={
                         voice.parseResult.transactionDraft.description ?? ''
                       }
@@ -750,7 +907,7 @@ export function VoiceAssistantPanel({
               )}
 
             {/* Confirmation Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#3B1013]/15">
               {voice.parseResult.needsConfirmation && (
                 <Button
                   type="button"
@@ -779,9 +936,9 @@ export function VoiceAssistantPanel({
 
       {/* Conversation History (full mode or when active) */}
       {(!compact || voice.conversationHistory.length > 0) && (
-        <Card>
-          <CardHeader className="pb-3 flex flex-row items-center justify-between gap-2">
-            <CardTitle className="text-base">
+        <Card className="rounded-none border-[#3B1013]/20 bg-[#F6EDE8]">
+          <CardHeader className="border-b border-[#3B1013]/15 bg-[#F2E5DE] pb-3 flex flex-row items-center justify-between gap-2">
+            <CardTitle className="font-editorial-display text-sm text-[#3B1013]">
               {t.voice.conversationHistoryTitle}
             </CardTitle>
             {voice.conversationHistory.length > 0 && (
@@ -795,22 +952,24 @@ export function VoiceAssistantPanel({
               </Button>
             )}
           </CardHeader>
-          <CardContent className="space-y-2.5">
+          <CardContent className="p-5 space-y-3">
             {voice.conversationHistory.length === 0 ? (
-              <p className="text-sm text-[#5B6B61]">{t.voice.noHistoryYet}</p>
+              <p lang={language} className="font-editorial-body text-sm text-[#5C4A46]">
+                {t.voice.noHistoryYet}
+              </p>
             ) : (
               voice.conversationHistory.map((turn) => (
                 <div
                   key={turn.id}
                   className={cn(
-                    'flex flex-col gap-1 rounded-xl border px-3.5 py-2.5 text-sm',
+                    'flex flex-col gap-1.5 rounded-none border px-4 py-3 text-sm',
                     turn.role === 'user'
-                      ? 'ml-6 border-[#E6DDD0] bg-[#FAF7F2] text-[#16221B]'
-                      : 'mr-6 border-[#1B5E3F]/20 bg-[#F2F8F5] text-[#14452F]',
+                      ? 'ml-4 sm:ml-8 border-[#3B1013]/20 bg-[#F2E5DE] text-[#161110]'
+                      : 'mr-4 sm:mr-8 border-[#3B1013]/20 border-l-4 border-l-[#E5240A] bg-[#F6EDE8] text-[#161110]',
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wide opacity-75">
+                    <span className="font-editorial-label text-[10px] text-[#3B1013]">
                       {turn.role === 'user' ? profile?.name ?? 'User' : t.app.name}
                     </span>
                     {turn.role === 'assistant' && voice.isSynthesisSupported && (
@@ -818,14 +977,16 @@ export function VoiceAssistantPanel({
                         type="button"
                         onClick={() => voice.speak(turn.text)}
                         aria-label={t.voice.replayResponse}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#14452F] hover:underline cursor-pointer"
+                        className="inline-flex min-h-[32px] items-center gap-1.5 font-editorial-label text-[10px] text-[#E5240A] hover:text-[#3B1013] transition-colors cursor-pointer"
                       >
                         <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t.voice.replayResponse}</span>
                       </button>
                     )}
                   </div>
-                  <p className="leading-relaxed">{turn.text}</p>
+                  <p lang={turn.language} className="font-editorial-body leading-relaxed">
+                    {turn.text}
+                  </p>
                 </div>
               ))
             )}

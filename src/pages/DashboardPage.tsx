@@ -118,25 +118,28 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   return (
     <div className="space-y-6">
       {/* Greeting & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-[#3B1013]/16 pb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#14452F]">
+          <p className="font-editorial-label text-[11px] text-[#E5240A] mb-1">
+            {t.nav.dashboard}
+          </p>
+          <h1 className="font-editorial-display text-2xl sm:text-3xl tracking-[0.04em] text-[#3B1013]">
             {t.dashboard.welcomePrefix}, {profile?.name ?? t.app.name}
           </h1>
           {profile && (
-            <p className="text-sm text-[#5B6B61] mt-0.5">
+            <p className="font-editorial-body text-sm text-[#5C4A46] mt-1">
               {profile.trade} · {profile.location}
             </p>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <Button
             type="button"
             variant="primary"
             onClick={() => onNavigate('voice')}
           >
-            <Mic className="h-4 w-4" aria-hidden="true" />
+            <Mic className="h-4 w-4 text-[#E5240A]" aria-hidden="true" />
             <span>{t.voice.tapToSpeak}</span>
           </Button>
           <Button
@@ -153,7 +156,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       {/* Unconfirmed Entries Alert */}
       {unconfirmedCount > 0 && (
         <Alert variant="warning">
-          <AlertCircle className="h-5 w-5" aria-hidden="true" />
+          <AlertCircle className="h-5 w-5 text-[#E5240A]" aria-hidden="true" />
           <AlertTitle>
             {unconfirmedCount} {t.financial.unconfirmed}
           </AlertTitle>
@@ -175,7 +178,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       )}
 
       {/* 4 Primary Financial Stat Cards */}
-      <section aria-label="Key financial summary" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <section
+        aria-label="Key financial summary"
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"
+      >
         <StatCard
           label={t.financial.totalEarnings}
           value={balanceSummary.totalEarnings}
@@ -223,12 +229,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
       </section>
 
       {/* Open Advances Badge Strip + Expandable "How is this calculated?" */}
-      <Card className="border-[#E6DDD0] bg-white">
+      <Card>
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <HelpCircle
-                className="h-5 w-5 text-[#14452F]"
+                className="h-5 w-5 text-[#E5240A]"
                 aria-hidden="true"
               />
               <CardTitle className="text-base sm:text-lg">
@@ -259,7 +265,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           </div>
 
           {/* Transparent Formula Summary Bar */}
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#334239] rounded-xl bg-[#FAF7F2] border border-[#E6DDD0] px-3.5 py-2.5">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#161110] rounded-none bg-[#F2E5DE] border border-[#3B1013]/16 px-4 py-3 font-editorial-body">
             <span className="font-semibold">
               {t.financial.totalEarnings} (
               <span className="font-money">
@@ -267,7 +273,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               </span>
               )
             </span>
-            <span>−</span>
+            <span className="text-[#5C4A46]">−</span>
             <span className="font-semibold">
               {t.financial.paymentsReceived} (
               <span className="font-money">
@@ -275,7 +281,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               </span>
               )
             </span>
-            <span>−</span>
+            <span className="text-[#5C4A46]">−</span>
             <span className="font-semibold">
               {t.financial.advanceRecovery} (
               <span className="font-money">
@@ -283,7 +289,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               </span>
               )
             </span>
-            <span>+</span>
+            <span className="text-[#5C4A46]">+</span>
             <span className="font-semibold">
               {t.financial.adjustments} (
               <span className="font-money">
@@ -293,8 +299,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               </span>
               )
             </span>
-            <span>=</span>
-            <span className="font-bold text-[#14452F] font-money">
+            <span className="text-[#5C4A46]">=</span>
+            <span className="font-bold text-[#3B1013] font-money">
               {formatINR(balanceSummary.outstandingBalance)}
             </span>
           </div>
@@ -302,23 +308,37 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
         {showExplanation && (
           <CardContent className="pt-0 space-y-2">
-            <div className="max-h-72 overflow-y-auto divide-y divide-[#E6DDD0] rounded-xl border border-[#E6DDD0]">
+            <div className="max-h-72 overflow-y-auto divide-y divide-[#3B1013]/15 border border-[#3B1013]/16">
               {balanceSummary.explanation.map((item) => (
                 <div
                   key={item.id}
                   className={cn(
-                    'flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm',
+                    'flex items-center justify-between gap-3 px-4 py-2.5 text-sm',
                     item.category === 'net'
-                      ? 'bg-[#F2F8F5] font-bold text-[#14452F]'
-                      : 'bg-white',
+                      ? 'bg-[#3B1013] font-bold text-[#F6EDE8]'
+                      : 'bg-[#FFFCFA]',
                   )}
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#16221B] truncate">
+                    <p
+                      className={cn(
+                        'font-sans text-xs font-bold uppercase tracking-[0.04em] truncate',
+                        item.category === 'net'
+                          ? 'text-[#F6EDE8]'
+                          : 'text-[#161110]',
+                      )}
+                    >
                       {item.label}
                       {item.employerName ? ` · ${item.employerName}` : ''}
                     </p>
-                    <p className="text-xs text-[#5B6B61] truncate">
+                    <p
+                      className={cn(
+                        'font-editorial-body text-xs truncate mt-0.5',
+                        item.category === 'net'
+                          ? 'text-[#EBD1BA]'
+                          : 'text-[#5C4A46]',
+                      )}
+                    >
                       {item.date ? `${formatDisplayDate(item.date, language)} · ` : ''}
                       {item.description}
                     </p>
@@ -326,11 +346,13 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                   <span
                     className={cn(
                       'font-money font-bold shrink-0',
-                      item.sign === '+'
-                        ? 'text-[#065F46]'
-                        : item.sign === '-'
-                          ? 'text-[#9A5416]'
-                          : 'text-[#14452F]',
+                      item.category === 'net'
+                        ? 'text-[#F6EDE8]'
+                        : item.sign === '+'
+                          ? 'text-[#14532D]'
+                          : item.sign === '-'
+                            ? 'text-[#A31705]'
+                            : 'text-[#3B1013]',
                     )}
                   >
                     {item.sign === '='
@@ -353,7 +375,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
       {/* Recent Activity */}
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3">
+        <CardHeader className="flex flex-row items-center justify-between gap-3 pb-3 border-b border-[#3B1013]/12 mb-4">
           <div>
             <CardTitle>{t.dashboard.recentActivity}</CardTitle>
             <CardDescription>{t.history.subtitle}</CardDescription>
@@ -377,27 +399,27 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
               onAction={() => onNavigate('work')}
             />
           ) : (
-            <div className="divide-y divide-[#E6DDD0]">
+            <div className="divide-y divide-[#3B1013]/14">
               {recentActivity.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                  className="flex items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="font-semibold text-sm sm:text-base text-[#16221B] truncate">
+                      <p className="font-sans font-bold text-sm text-[#161110] truncate">
                         {item.title}
                       </p>
                       <Badge
                         variant={item.confirmed ? 'success' : 'warning'}
-                        className="text-[11px]"
+                        className="text-[10px]"
                       >
                         {item.confirmed
                           ? t.financial.confirmed
                           : t.financial.unconfirmed}
                       </Badge>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#5B6B61] truncate mt-0.5">
+                    <p className="font-editorial-body text-xs sm:text-sm text-[#5C4A46] truncate mt-0.5">
                       {formatDisplayDate(item.date, language)} · {item.subtitle}
                     </p>
                   </div>
@@ -405,10 +427,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     className={cn(
                       'font-money text-sm sm:text-base font-bold shrink-0',
                       item.kind === 'work'
-                        ? 'text-[#14452F]'
+                        ? 'text-[#3B1013]'
                         : item.sign === '-'
-                          ? 'text-[#9A5416]'
-                          : 'text-[#334239]',
+                          ? 'text-[#A31705]'
+                          : 'text-[#14532D]',
                     )}
                   >
                     {item.sign === '='
