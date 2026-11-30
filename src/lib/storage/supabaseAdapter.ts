@@ -875,6 +875,12 @@ export class SupabaseStorageAdapter implements StorageAdapter {
 
   async upsertWorkRecord(record: WorkRecord): Promise<WorkRecord> {
     return this.runRemote(async (client, _userId, workerId) => {
+      if (!record.employerId?.trim() || record.employerId === 'emp-general') {
+        throw new SupabaseStorageError(
+          'CONSTRAINT_ERROR',
+          'A valid persisted employerId is required before saving a work record.',
+        );
+      }
       const now = new Date().toISOString();
       const payload = {
         id: record.id,

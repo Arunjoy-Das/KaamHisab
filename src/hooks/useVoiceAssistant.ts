@@ -408,8 +408,8 @@ export function useVoiceAssistant(options: UseVoiceAssistantOptions) {
           const fallbackEmployer = employers[0];
           const workRecord: Omit<WorkRecord, 'id' | 'createdAt' | 'updatedAt'> = {
             date: d.date ?? (todayIso ?? getLocalTodayIso()),
-            employerId: d.employerId ?? fallbackEmployer?.id ?? 'emp-general',
-            employerName: d.employerName ?? fallbackEmployer?.name ?? 'General Site',
+            employerId: d.employerId ?? fallbackEmployer?.id ?? '',
+            employerName: d.employerName?.trim() || fallbackEmployer?.name || 'General Site',
             hoursWorked: Number(d.hoursWorked ?? 0),
             dailyWage: Number(d.dailyWage ?? 0),
             overtimeHours: Number(d.overtimeHours ?? 0),

@@ -298,6 +298,44 @@ export function KaamHisaabProvider({
     [adapter, notify],
   );
 
+  const resolveOrCreateEmployer = useCallback(
+    async (
+      rawEmployerId: string | undefined,
+      rawEmployerName: string | undefined,
+    ): Promise<{ employerId: string; employerName: string; createdEmployer?: Employer }> => {
+      const currentEmployers = state?.employers ?? [];
+      const trimmedId = rawEmployerId?.trim() ?? '';
+      const trimmedName = rawEmployerName?.trim() ?? '';
+
+      if (trimmedId && trimmedId !== 'emp-general') {
+        const byId = currentEmployers.find((e) => e.id === trimmedId);
+        if (byId) {
+          return { employerId: byId.id, employerName: byId.name };
+        }
+      }
+
+      const targetName = trimmedName || 'General Site';
+      const byName = currentEmployers.find(
+        (e) => e.name.trim().toLowerCase() === targetName.toLowerCase(),
+      );
+      if (byName) {
+        return { employerId: byName.id, employerName: byName.name };
+      }
+
+      // Create a real employer row first so work_records.employer_id FK is always valid
+      const createdEmployer = await adapter.upsertEmployer({
+        id: generateId('emp'),
+        name: targetName,
+      });
+      return {
+        employerId: createdEmployer.id,
+        employerName: createdEmployer.name,
+        createdEmployer,
+      };
+    },
+    [adapter, state?.employers],
+  );
+
   const addWorkRecord = useCallback(
     async (input: NewWorkRecordInput): Promise<WorkRecord> => {
       const validation = validateWorkRecordInput(input);
@@ -308,20 +346,32 @@ export function KaamHisaabProvider({
       }
 
       const now = new Date().toISOString();
-      const record: WorkRecord = {
-        ...input,
-        id: generateId('work'),
-        notes: input.notes?.trim() || undefined,
-        createdAt: now,
-        updatedAt: now,
-      };
-
       try {
+        const resolved = await resolveOrCreateEmployer(
+          input.employerId,
+          input.employerName,
+        );
+        const record: WorkRecord = {
+          ...input,
+          employerId: resolved.employerId,
+          employerName: resolved.employerName,
+          id: generateId('work'),
+          notes: input.notes?.trim() || undefined,
+          createdAt: now,
+          updatedAt: now,
+        };
+
         const saved = await adapter.upsertWorkRecord(record);
         setState((prev) => {
           if (!prev) return prev;
+          const nextEmployers =
+            resolved.createdEmployer &&
+            !prev.employers.some((e) => e.id === resolved.createdEmployer!.id)
+              ? [...prev.employers, resolved.createdEmployer]
+              : prev.employers;
           return {
             ...prev,
+            employers: nextEmployers,
             workRecords: [saved, ...prev.workRecords],
             lastUpdatedAt: now,
           };
@@ -334,7 +384,7 @@ export function KaamHisaabProvider({
         throw err;
       }
     },
-    [adapter, language, notify, reportFailure],
+    [adapter, language, notify, reportFailure, resolveOrCreateEmployer],
   );
 
   const updateWorkRecord = useCallback(
@@ -347,18 +397,30 @@ export function KaamHisaabProvider({
       }
 
       const now = new Date().toISOString();
-      const updatedInput: WorkRecord = {
-        ...record,
-        notes: record.notes?.trim() || undefined,
-        updatedAt: now,
-      };
-
       try {
+        const resolved = await resolveOrCreateEmployer(
+          record.employerId,
+          record.employerName,
+        );
+        const updatedInput: WorkRecord = {
+          ...record,
+          employerId: resolved.employerId,
+          employerName: resolved.employerName,
+          notes: record.notes?.trim() || undefined,
+          updatedAt: now,
+        };
+
         const saved = await adapter.upsertWorkRecord(updatedInput);
         setState((prev) => {
           if (!prev) return prev;
+          const nextEmployers =
+            resolved.createdEmployer &&
+            !prev.employers.some((e) => e.id === resolved.createdEmployer!.id)
+              ? [...prev.employers, resolved.createdEmployer]
+              : prev.employers;
           return {
             ...prev,
+            employers: nextEmployers,
             workRecords: prev.workRecords.map((item) =>
               item.id === saved.id ? saved : item,
             ),
@@ -373,7 +435,7 @@ export function KaamHisaabProvider({
         throw err;
       }
     },
-    [adapter, language, notify, reportFailure],
+    [adapter, language, notify, reportFailure, resolveOrCreateEmployer],
   );
 
   const toggleConfirmWorkRecord = useCallback(

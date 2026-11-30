@@ -119,6 +119,9 @@ export function WorkRecordsPage() {
     setFormError(null);
 
     const selectedEmployer = employers.find((emp) => emp.id === employerId);
+    const resolvedEmployerId = selectedEmployer?.id ?? '';
+    const resolvedEmployerName =
+      selectedEmployer?.name ?? (employers.length === 0 ? 'General Site' : '');
     const parsedHours = hoursWorked === '' ? Number.NaN : Number(hoursWorked);
     const parsedWage = dailyWage === '' ? Number.NaN : Number(dailyWage);
     const parsedOtHours =
@@ -127,8 +130,8 @@ export function WorkRecordsPage() {
 
     const validation = validateWorkRecordInput({
       date,
-      employerId: selectedEmployer?.id ?? employerId,
-      employerName: selectedEmployer?.name ?? '',
+      employerId: resolvedEmployerId,
+      employerName: resolvedEmployerName,
       hoursWorked: parsedHours,
       dailyWage: parsedWage,
       overtimeHours: parsedOtHours,
@@ -144,8 +147,8 @@ export function WorkRecordsPage() {
     try {
       await addWorkRecord({
         date,
-        employerId: selectedEmployer?.id ?? employerId,
-        employerName: selectedEmployer?.name ?? employerId,
+        employerId: resolvedEmployerId,
+        employerName: resolvedEmployerName,
         hoursWorked: parsedHours,
         dailyWage: parsedWage,
         overtimeHours: parsedOtHours,

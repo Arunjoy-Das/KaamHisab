@@ -1131,4 +1131,98 @@ describe('SupabaseStorageAdapter Phase 2 Auth, Isolation & Strict Errors', () =>
       adapter.dispose();
     }
   });
+
+  it('resolves or creates a real employer before saving work records on fresh Supabase accounts (no FK violation)', async () => {
+    window.localStorage.clear();
+    const db = createSharedMockDatabase();
+    const mockHandle = createStatefulMockSupabaseClient(db, {
+      initialUserId: 'fresh-fk-user',
+    });
+    const adapter = new SupabaseStorageAdapter({ client: mockHandle.client });
+    storageOverrides.adapter = adapter;
+
+    try {
+      const view = render(createElement(App));
+      await screen.findByRole('heading', { name: /Welcome, KaamHisaab Worker/i });
+
+      // 1. Fresh account has 0 employers; save via Voice Assistant without any pre-existing employer
+      fireEvent.click(
+        within(
+          screen.getByRole('navigation', { name: 'Primary Navigation' }),
+        ).getByRole('button', { name: 'Voice' }),
+      );
+      const transcriptInput = await screen.findByPlaceholderText(
+        /Type or edit what you said/i,
+      );
+      fireEvent.change(transcriptInput, {
+        target: { value: 'Today I worked 8 hours for 600 rupees' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Parse Text' }));
+      fireEvent.click(await screen.findByRole('button', { name: 'Confirm & Save' }));
+
+      await waitFor(() => {
+        expect(db.employers.length).toBe(1);
+        expect(db.work_records.length).toBe(1);
+      });
+      expect(db.employers[0].name).toBe('General Site');
+      expect(db.employers[0].id).not.toBe('emp-general');
+      expect(db.work_records[0].employer_id).toBe(db.employers[0].id);
+
+      // 2. Navigate to Work Records: save with existing employer AND with a newly added employer
+      fireEvent.click(
+        within(
+          screen.getByRole('navigation', { name: 'Primary Navigation' }),
+        ).getByRole('button', { name: 'Work' }),
+      );
+      await screen.findByRole('heading', { name: 'Work Records' });
+
+      // Save with existing employer (General Site)
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+      await waitFor(() => {
+        expect(db.work_records.length).toBe(2);
+      });
+
+      // Add a new employer via Quick Add Employer and save a record with it
+      fireEvent.click(screen.getByRole('button', { name: /Quick Add Employer/i }));
+      fireEvent.change(screen.getByPlaceholderText(/Employer or contractor name/i), {
+        target: { value: 'Odisha Infra Co' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+      await waitFor(() => {
+        expect(db.employers.some((e) => e.name === 'Odisha Infra Co')).toBe(true);
+      });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+      await waitFor(() => {
+        expect(db.work_records.length).toBe(3);
+      });
+      const newEmp = db.employers.find((e) => e.name === 'Odisha Infra Co')!;
+      expect(db.work_records.some((r) => r.employer_id === newEmp.id)).toBe(true);
+
+      // 3. Update an existing work record via History confirm toggle
+      fireEvent.click(
+        within(
+          screen.getByRole('navigation', { name: 'Primary Navigation' }),
+        ).getByRole('button', { name: 'History' }),
+      );
+      await screen.findByRole('heading', { name: 'Work & Payment History' });
+      const confirmButtons = screen.getAllByRole('button', { name: 'Unconfirm' });
+      fireEvent.click(confirmButtons[0]);
+      await waitFor(() => {
+        expect(db.work_records.some((r) => !r.confirmed)).toBe(true);
+      });
+
+      // 4. Reload (unmount & remount) -> all employers and work records persist from Supabase
+      view.unmount();
+      render(createElement(App));
+      await screen.findByRole('heading', { name: /Welcome, KaamHisaab Worker/i });
+      expect(screen.getAllByText(/General Site/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Odisha Infra Co/i).length).toBeGreaterThanOrEqual(1);
+      expect(db.employers).toHaveLength(2);
+      expect(db.work_records).toHaveLength(3);
+    } finally {
+      storageOverrides.adapter = null;
+      adapter.dispose();
+    }
+  });
 });
