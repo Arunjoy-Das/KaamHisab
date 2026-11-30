@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", "Noto Sans Oriya", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-forest-950: #0D2E1F;
+  --color-forest-900: #14452F;
+  --color-forest-800: #1B5E3F;
+  --color-forest-700: #277952;
+  --color-forest-600: #2F8F61;
+  --color-forest-100: #E6F2EC;
+  --color-forest-50: #F2F8F5;
+
+  --color-cream-50: #FAF7F2;
+  --color-cream-100: #F3EDE2;
+  --color-cream-200: #E6DDD0;
+  --color-cream-300: #D5C8B6;
+
+  --color-amber-700: #9A5416;
+  --color-amber-600: #C26D1F;
+  --color-amber-100: #FEF3C7;
+  --color-amber-50: #FFFBEB;
+
+  --color-terracotta-700: #B45309;
+  --color-terracotta-600: #C26D1F;
+  --color-mustard-500: #D4A017;
+  --color-mustard-100: #FEF9E7;
+
+  --color-danger-700: #991B1B;
+  --color-danger-600: #B91C1C;
+  --color-danger-100: #FEE2E2;
+  --color-danger-50: #FEF2F2;
+
+  --color-ink-900: #16221B;
+  --color-ink-700: #334239;
+  --color-ink-500: #5B6B61;
+  --color-ink-400: #7A8A80;
+
+  --animate-pulse-ring: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  --animate-voice-wave: voice-wave 0.9s ease-in-out infinite;
+  --animate-dialog-in: dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --kh-bg: #FAF7F2;
+  --kh-surface: #FFFFFF;
+  --kh-surface-subtle: #F3EDE2;
+  --kh-border: #E6DDD0;
+  --kh-primary: #14452F;
+  --kh-primary-emerald: #1B5E3F;
+  --kh-primary-hover: #277952;
+  --kh-terracotta: #C26D1F;
+  --kh-terracotta-deep: #B45309;
+  --kh-mustard: #D4A017;
+  --kh-amber: #C26D1F;
+  --kh-amber-bg: #FEF3C7;
+  --kh-danger: #B91C1C;
+  --kh-ink: #16221B;
+  --kh-ink-muted: #5B6B61;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--kh-bg);
+    color: var(--kh-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.5;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--kh-bg);
+    color: var(--kh-ink);
+    overflow-x: hidden;
+  }
+
+  /* Ensure Odia and Devanagari scripts have comfortable vertical breathing room */
+  [lang="or"],
+  [lang="hi"] {
+    line-height: 1.65;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #1B5E3F;
+    outline-offset: 2px;
+  }
+}
+
+.font-money {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(27, 94, 63, 0.45);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 16px rgba(27, 94, 63, 0);
+  }
+  100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(27, 94, 63, 0);
+  }
+}
+
+@keyframes voice-wave {
+  0%, 100% {
+    transform: scaleY(0.55);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-voice-wave,
+  .animate-dialog-in {
+    animation: none !important;
+  }
+}
