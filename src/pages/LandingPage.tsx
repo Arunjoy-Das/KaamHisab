@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -58,6 +59,45 @@ export function LandingPage({
 }: LandingPageProps) {
   const t = getTranslations(language);
   const supabaseConfigured = isSupabaseConfigured();
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const reducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isSmallScreen =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(max-width: 639px)').matches;
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const slowConnection =
+      Boolean(conn?.saveData) ||
+      conn?.effectiveType === '2g' ||
+      conn?.effectiveType === 'slow-2g';
+
+    if (!reducedMotion && !isSmallScreen && !slowConnection) {
+      setShouldLoadVideo(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadVideo) return;
+    const video = videoRef.current;
+    if (!video) return;
+    video.defaultMuted = true;
+    video.muted = true;
+    if (typeof video.play === 'function') {
+      const playResult = video.play() as Promise<void> | undefined;
+      playResult?.catch?.(() => {
+        // Static poster remains visible if browser blocks autoplay
+      });
+    }
+  }, [shouldLoadVideo]);
 
   return (
     <div className="min-h-dvh bg-[#F6EDE8] text-[#161110]">
@@ -88,9 +128,39 @@ export function LandingPage({
       </header>
 
       <main>
-        {/* 1. HERO SECTION — Obsidian Dark + Deep Maroon Architectural Ledger */}
-        <section className="bg-[#000000] text-[#F6EDE8] border-b border-[#3B1013]">
-          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+        {/* 1. HERO SECTION — Cinematic Background Video + Obsidian/Maroon Editorial Ledger */}
+        <section className="relative overflow-hidden bg-[#000000] text-[#F6EDE8] border-b border-[#3B1013]">
+          {/* Hero Background Media Layer (Poster fallback + optimized desktop video) */}
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <img
+              src="/media/hero-workers-poster.jpg"
+              alt=""
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-cover object-center opacity-85"
+            />
+            {shouldLoadVideo && (
+              <video
+                ref={videoRef}
+                className="hidden sm:block motion-reduce:hidden absolute inset-0 h-full w-full object-cover object-center opacity-90"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                poster="/media/hero-workers-poster.jpg"
+              >
+                <source src="/media/hero-workers.mp4" type="video/mp4" />
+              </video>
+            )}
+            {/* Balanced black + subtle deep-maroon tint + localized text-side gradient */}
+            <div className="absolute inset-0 bg-[#000000]/35" />
+            <div className="absolute inset-0 bg-[#3B1013]/15" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#000000]/60 via-[#000000]/20 to-[#000000]/30" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#000000]/55 via-transparent to-[#000000]/20" />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
               {/* Left Editorial Headline & Entry Actions */}
               <div className="lg:col-span-7 animate-header-in">
